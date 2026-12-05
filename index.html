@@ -580,4 +580,967 @@
     </div>
   </div>
 
-  <input id="native-input" type="text" inputmode="text" autocapitalize="
+  <input id="native-input" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" />
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    const RAW_WORD_POOLS = {
+      5: [
+        "APPLE","BREAD","CHAIR","DANCE","EAGLE","FLAME","GRAPE","HOUSE","LIGHT","MANGO",
+        "NIGHT","OCEAN","PIANO","QUEEN","RIVER","SMILE","STONE","TIGER","WATER","WORLD",
+        "ABOUT","ABOVE","ACTOR","ADMIT","ADULT","AFTER","AGAIN","AGREE","AHEAD","ALARM",
+        "ALBUM","ALERT","ALIKE","ALIVE","ALLOW","ALONE","ALONG","AMONG","ANGER","ANGLE",
+        "ANGRY","APART","APPLY","ARENA","ARGUE","ARISE","ASIDE","AUDIO","AVOID","AWARD",
+        "AWARE","BASIC","BEACH","BEGAN","BEGIN","BEING","BELOW","BENCH","BIRTH","BLACK",
+        "BLAME","BLIND","BLOCK","BLOOD","BOARD","BOOST","BOUND","BRAIN","BRAND","BREAK",
+        "BRING","BROAD","BROWN","BUILD","BUILT","BUYER","CABLE","CARRY","CATCH","CAUSE",
+        "CHAIN","CHART","CHASE","CHEAP","CHECK","CHEST","CHIEF","CHILD","CIVIL","CLAIM",
+        "CLASS","CLEAN","CLEAR","CLICK","CLOCK","CLOSE","COACH","COAST","COULD","COUNT",
+        "COURT","COVER","CRAFT","CRASH","CREAM","CRIME","CROSS","CROWD","CROWN","CURVE",
+        "CYCLE","DAILY","DEATH","DELAY","DEPTH","DOING","DOUBT","DOZEN","DRAFT","DRAMA",
+        "DREAM","DRESS","DRINK","DRIVE","EARLY","EARTH","EIGHT","ELITE","EMPTY","ENEMY",
+        "ENJOY","ENTER","ENTRY","EQUAL","ERROR","EVENT","EVERY","EXACT","EXIST","EXTRA",
+        "FAITH","FALSE","FAULT","FIBER","FIELD","FIFTH","FIFTY","FIGHT","FINAL","FIRST",
+        "FIXED","FLASH","FLEET","FLOOR","FLUID","FOCUS","FORCE","FORTH","FORTY","FORUM",
+        "FOUND","FRAME","FRESH","FRONT","FRUIT","FULLY","FUNNY","GIANT","GIVEN","GLASS",
+        "GLOBE","GOING","GRACE","GRADE","GRAND","GRANT","GRASS","GREAT","GREEN","GROSS",
+        "GROUP","GROWN","GUARD","GUESS","GUEST","GUIDE","HAPPY","HEART","HEAVY","HORSE",
+        "HOTEL","HUMAN","IDEAL","IMAGE","INDEX","INNER","INPUT","ISSUE","JOINT","JUDGE",
+        "KNOWN","LABEL","LARGE","LASER","LATER","LAUGH","LAYER","LEARN","LEASE","LEAST",
+        "LEAVE","LEGAL","LEVEL","LIMIT","LINKS","LIVES","LOCAL","LOGIC","LOOSE","LOWER",
+        "LUCKY","LUNCH","MAGIC","MAJOR","MAKER","MARCH","MATCH","MAYBE","MAYOR","MEANT",
+        "MEDIA","METAL","MIGHT","MINOR","MIXED","MODEL","MONEY","MONTH","MORAL","MOTOR",
+        "MOUNT","MOUSE","MOUTH","MOVIE","MUSIC","NEEDS","NEVER","NEWLY","NOISE","NORTH",
+        "NOTED","NOVEL","NURSE","OCCUR","OFFER","OFTEN","ORDER","OTHER","PAINT","PANEL",
+        "PAPER","PARTY","PEACE","PHASE","PHONE","PHOTO","PIECE","PILOT","PITCH","PLACE",
+        "PLAIN","PLANE","PLANT","PLATE","POINT","POUND","POWER","PRESS","PRICE","PRIDE",
+        "PRIME","PRINT","PRIOR","PRIZE","PROOF","PROUD","PROVE","QUICK","QUIET","QUITE",
+        "RADIO","RAISE","RANGE","RAPID","RATIO","REACH","READY","REFER","RIGHT","RIVAL",
+        "ROUGH","ROUND","ROUTE","ROYAL","RURAL","SCALE","SCENE","SCOPE","SCORE","SENSE",
+        "SERVE","SEVEN","SHALL","SHAPE","SHARE","SHARP","SHEET","SHELF","SHELL","SHIFT",
+        "SHIRT","SHOCK","SHOOT","SHORT","SHOWN","SIGHT","SINCE","SIXTH","SIXTY","SKILL",
+        "SLEEP","SLIDE","SMALL","SMART","SMOKE","SOLID","SOLVE","SORRY","SOUND","SOUTH",
+        "SPACE","SPARE","SPEAK","SPEED","SPEND","SPENT","SPLIT","SPOKE","SPORT","STAFF",
+        "STAGE","STAKE","STAND","START","STATE","STEAM","STEEL","STICK","STILL","STOCK",
+        "STOOD","STORE","STORY","STRIP","STUCK","STUDY","STUFF","STYLE","SUGAR","SUITE",
+        "SUPER","SWEET","TABLE","TAKEN","TASTE","TEACH","TEETH","THANK","THEFT","THEIR",
+        "THEME","THERE","THESE","THICK","THING","THINK","THIRD","THOSE","THREE","THREW",
+        "THROW","TIGHT","TIMES","TIRED","TITLE","TODAY","TOPIC","TOTAL","TOUCH","TOUGH",
+        "TOWER","TRACK","TRADE","TRAIN","TREAT","TREND","TRIAL","TRIED","TRUCK","TRULY",
+        "TRUST","TRUTH","TWICE","UNDER","UNION","UNTIL","UPPER","UPSET","URBAN","USAGE",
+        "USUAL","VALID","VALUE","VIDEO","VIRUS","VISIT","VITAL","VOCAL","WASTE","WATCH",
+        "WHEEL","WHERE","WHICH","WHILE","WHITE","WHOLE","WHOSE","WOMAN","WOMEN","WORRY",
+        "WORSE","WORST","WORTH","WOULD","WOUND","WRITE","WRONG","YIELD","YOUNG","ZEBRA"
+      ],
+      6: [
+        "BRIDGE","CASTLE","DANGER","FALCON","GARDEN","HARBOR","ISLAND","JUNGLE","MAGNET",
+        "POCKET","ROCKET","SILVER","TEMPLE","VOYAGE","ANCHOR","BASKET","CANDLE","DOCTOR",
+        "ENGINE","FINGER","HAMMER","JACKET","LADDER","MIRROR","NUMBER","OBJECT","PALACE",
+        "RABBIT","SHADOW","TARGET","VELVET","WINDOW","ARTIST","BOTTLE","CAMERA","DESERT",
+        "FABRIC","GOLDEN","INSECT","JELLY","KETTLE","MARKET","NAPKIN","PLANET","RECORD",
+        "SUMMIT","TICKET","BRONZE","FREEDOM","GALAXY","JOURNEY","LIBRARY","SHELTER","VICTORY"
+      ],
+      7: [
+        "CABINET","DIAMOND","ECLIPSE","GLACIER","HARMONY","JOURNEY","LANTERN","MONUMENT",
+        "NOTEBOOK","ORCHARD","PIONEER","RAINBOW","THUNDER","FORTUNE","HORIZON","QUARTER",
+        "MIDNIGHT"
+      ]
+    };
+
+    const EXTRA_VALID_WORDS = [
+      "ADORE","AGONY","AISLE","ALTAR","AMBER","ANGEL","ANVIL","APRON","ARROW","ATLAS",
+      "BACON","BADGE","BARGE","BARON","BASIN","BATCH","BEADS","BEARD","BEAST","BELLY",
+      "BELTS","BERRY","BIBLE","BIKER","BIRCH","BLADE","BLANK","BLAST","BLEED","BLEND",
+      "BLESS","BLISS","BLOOM","BLOWN","BLUFF","BLUNT","BLUSH","BOAST","BONUS","BOOKS",
+      "BOOMS","BOOTS","BRACE","BRAID","BRAKE","BRASS","BRAVO","BRICK","BRIDE","BRISK",
+      "BROOM","BRUSH","BUDDY","BUGGY","BULBS","BULKY","BULLY","BUNCH","BUNNY","BURNS",
+      "BURST","BUSES","CABIN","CAMEL","CANAL","CANDY","CANOE","CARDS","CARGO","CAROL",
+      "CARVE","CASES","CASTE","CEDAR","CENTS","CHALK","CHAMP","CHASM","CHEAT","CHEEK",
+      "CHICK","CHILI","CHILL","CHIME","CHIMP","CHIPS","CHIRP","CHOIR","CHORD","CHORE",
+      "CHURN","CIDER","CIGAR","CINCH","CIRCA","CITED","CIVIC","CLAMP","CLANG","CLANK",
+      "CLASH","CLASP","CLAWS","CLAYS","CLERK","CLIFF","CLIMB","CLING","CLOAK","CLONE",
+      "CLOTH","CLOUD","CLOWN","CLUBS","CLUES","CLUMP","CLUNG","COATS","COBRA","COCOA",
+      "COINS","COLDS","COLON","COMBS","COMET","COMIC","COMMA","CONCH","CONES","CORAL",
+      "CORDS","CORES","CORNS","COSTS","COUCH","COUGH","CRABS","CRACK","CRAMP","CRANE",
+      "CRANK","CRATE","CRAVE","CRAWL","CRAZE","CRAZY","CREAK","CREEK","CREEP","CREST",
+      "CRIBS","CRISP","CROAK","CROPS","CRUDE","CRUEL","CRUMB","CRUSH","CRUST","CUBES",
+      "CUBIC","CUFFS","CULTS","CURBS","CURDS","CURES","CURLS","CURRY","CURSE","CYBER",
+      "DAISY","DARED","DARES","DARTS","DATES","DAUNT","DAWN","DAZED","DEALS","DEARS",
+      "DEBIT","DECAY","DECKS","DECOY","DECRY","DEEDS","DEEMS","DEERS","DEFTS","DEIFY",
+      "DEIGN","DEITY","DELIS","DELTA","DELVE","DEMON","DEMUR","DENSE","DENTS","DEPOT",
+      "DERBY","DESKS","DETER","DETOX","DEUCE","DEVIL","DIALS","DIARY","DICED","DICES",
+      "DIETS","DIGIT","DIMES","DINED","DINER","DINES","DINGY","DISCO","DISCS","DISHY",
+      "DISKS","DITCH","DITTO","DITTY","DIVAN","DIVAS","DIVED","DIVER","DIVES","DIZZY",
+      "DOCKS","DODGE","DOERS","DOLLY","DONOR","DONUT","DOOMS","DOORS","DORMS","DOSED",
+      "DOSES","DOUGH","DOUSE","DOVES","DOWDY","DOWEL","DOWNS","DOWNY","DOWRY","DRABS",
+      "DRAFTS","DRAGS","DRAKE","DRAPE","DRAWS","DRAYS","DREAD","DREGS","DRIED","DRIER",
+      "DRIES","DRIFT","DRILL","DRIPS","DROIT","DROLL","DRONE","DROOL","DROOP","DROPS",
+      "DROSS","DROVE","DROWN","DRUGS","DRUID","DRUMS","DRUNK","DRYAD","DRYER","DRYLY",
+      "DUALS","DUCKS","DUCKY","DUCTS","DUDES","DUELS","DUETS","DUKES","DULLS","DULLY",
+      "DUMBS","DUMMY","DUMPS","DUMPY","DUNCE","DUNES","DUNKS","DUPED","DUPES","DUSKS",
+      "DUSKY","DUSTS","DUSTY","DUTCH","DUVET","DWARF","DWELL","DWELT","DYING","EARED",
+      "EARLS","EARNS","EASED","EASEL","EASES","EATEN","EATER","EAVES","EBBED","EBONY",
+      "EDGED","EDGER","EDGES","EDICT","EDIFY","EDITS","EERIE","EGGED","EGRET","EJECT",
+      "EKING","ELATE","ELBOW","ELDER","ELECT","ELEGY","ELFIN","ELIDE","ELOPE","ELUDE",
+      "ELVES","EMAIL","EMBED","EMBER","EMEND","EMERY","EMITS","EMOTE","ENACT","ENDED",
+      "ENDER","ENDOW","ENDUE","ENEMA","ENNUI","ENROL","ENSUE","ENVOY","EPOCH","EPOXY",
+      "EQUIP","ERASE","ERECT","ERODE","ERRED","ERUPT","ESSAY","ESTER","ETHER","ETHIC",
+      "ETHOS","EVADE","EVENS","EVICT","EVILS","EVOKE","EXALT","EXAMS","EXCEL","EXERT",
+      "EXILE","EXITS","EXPEL","EXTOL","EXUDE","EXULT","EYING","FABLE","FACED","FACES",
+      "FACET","FACTS","FADED","FADES","FAILS","FAINT","FAIRS","FAIRY","FAKED","FAKER",
+      "FAKES","FALLS","FAMED","FANCY","FANGS","FANNY","FARCE","FARMS","FASTS","FATAL",
+      "FATED","FATES","FATTY","FAUNA","FAVOR","FAWNS","FEARS","FEAST","FEATS","FEEDS",
+      "FEELS","FEIGN","FEINT","FELLA","FELLS","FELON","FEMUR","FENCE","FENDS","FERAL",
+      "FERNS","FERRY","FETAL","FETCH","FETID","FETUS","FEUDS","FEVER","FEWER","FIBRE",
+      "FICUS","FIEND","FIERY","FILCH","FILED","FILES","FILET","FILLS","FILLY","FILMS",
+      "FILMY","FILTH","FINCH","FINDS","FINED","FINER","FINES","FIRED","FIRES","FIRMS",
+      "FISHY","FISTS","FIVER","FIVES","FIXER","FIXES","FIZZY","FJORD","FLACK","FLAGS",
+      "FLAIL","FLAIR","FLAKE","FLAKY","FLANK","FLAPS","FLARE","FLASH","FLASK","FLATS",
+      "FLAWS","FLAYS","FLEAS","FLECK","FLEES","FLEET","FLESH","FLICK","FLIER","FLIES",
+      "FLING","FLINT","FLIPS","FLIRT","FLOAT","FLOCK","FLOES","FLOGS","FLOOD","FLOPS",
+      "FLORA","FLOSS","FLOUR","FLOUT","FLOWN","FLOWS","FLUES","FLUFF","FLUKE","FLUKY",
+      "FLUME","FLUNG","FLUNK","FLUSH","FLUTE","FLYER","FOALS","FOAMS","FOAMY","FOCAL",
+      "FOGGY","FOILS","FOIST","FOLDS","FOLIO","FOLKS","FOLLY","FONTS","FOODS","FOOLS",
+      "FORAY","FORDS","FORGE","FORGO","FORKS","FORMS","FORTE","FORTS","FOULS","FOURS",
+      "FOWLS","FOXES","FOYER","FRAIL","FRANK","FRAUD","FRAYS","FREAK","FREED","FREER",
+      "FREES","FRIAR","FRIED","FRIES","FRILL","FRISK","FRIZZ","FROCK","FROGS","FROND",
+      "FROST","FROTH","FROWN","FROZE","FRYER","FUDGE","FUELS","FUGAL","FUGUE","FUMED",
+      "FUMES","FUNDS","FUNGI","FUNKY","FURLS","FUROR","FURRY","FUSED","FUSES","FUSSY",
+      "FUSTY","FUTON","FUZZY","GABBY","GABLE","GAILY","GAINS","GAITS","GALAS","GALES",
+      "GALLS","GAMED","GAMER","GAMES","GAMEY","GAMMA","GAMUT","GANGS","GAPED","GAPES",
+      "GARBS","GASPS","GASSY","GATED","GATES","GAUDY","GAUGE","GAUNT","GAUZE","GAUZY",
+      "GAVEL","GAWKS","GAWKY","GAYER","GAZED","GAZER","GAZES","GEARS","GECKO","GEEKS",
+      "GEEKY","GEESE","GENES","GENIE","GENRE","GENTS","GENUS","GERMS","GHOST","GHOUL",
+      "GIDDY","GIFTS","GILDS","GILLS","GILTS","GIRDS","GIRLS","GIRLY","GIRTH","GIVER",
+      "GIVES","GIZMO","GLADE","GLADS","GLAND","GLARE","GLARY","GLAZE","GLEAM","GLEAN",
+      "GLENS","GLIDE","GLINT","GLITZ","GLOAT","GLOBS","GLOOM","GLORY","GLOSS","GLOVE",
+      "GLOWS","GLUED","GLUES","GLUEY","GLUMS","GLUON","GLYPH","GNARL","GNASH","GNATS",
+      "GNAWS","GNOME","GOADS","GOALS","GOATS","GODLY","GOERS","GOLDS","GOLEM","GOLFS",
+      "GOLLY","GONGS","GOODS","GOODY","GOOEY","GOOFS","GOOFY","GOOSE","GORED","GORES",
+      "GORGE","GOTTA","GOUGE","GOURD","GOUTS","GOWNS","GRABS","GRADS","GRAFT","GRAIL",
+      "GRAIN","GRAMS","GRASP","GRATE","GRAVE","GRAVY","GRAYS","GRAZE","GREED","GREEK",
+      "GREET","GREYS","GRIDS","GRIEF","GRILL","GRIME","GRIMY","GRIND","GRINS","GRIPE",
+      "GRIPS","GRIST","GRITS","GROAN","GROIN","GROOM","GROPE","GROUT","GROVE","GROWL",
+      "GROWS","GRUBS","GRUEL","GRUFF","GRUMP","GRUNT","GUAVA","GUILD","GUILE","GUILT",
+      "GUISE","GULCH","GULFS","GULLS","GULLY","GULPS","GUMBO","GUMMY","GUNKS","GUNKY",
+      "GUPPY","GURUS","GUSHY","GUSTO","GUSTS","GUSTY","GUTSY","GUTTY","GYPSY","GYROS",
+      "HABIT","HACKS","HAIKU","HAILS","HAIRS","HAIRY","HALED","HALES","HALLS","HALOS",
+      "HALTS","HALVE","HANDS","HANDY","HANGS","HANKS","HARDY","HAREM","HARES","HARMS",
+      "HARPS","HARRY","HARSH","HARTS","HASTE","HASTY","HATCH","HATED","HATER","HATES",
+      "HAULS","HAUNT","HAVEN","HAVES","HAVOC","HAWKS","HAZED","HAZEL","HAZES","HEADS",
+      "HEADY","HEALS","HEAPS","HEARD","HEARS","HEATH","HEATS","HEAVE","HEDGE","HEEDS",
+      "HEELS","HEFTS","HEFTY","HEIRS","HEIST","HELIX","HELLO","HELMS","HELPS","HENCE",
+      "HERBS","HERBY","HERDS","HERON","HERTZ","HEWED","HIKED","HIKER","HIKES","HILLS",
+      "HILLY","HINGE","HINTS","HIPPO","HIPPY","HIRED","HIRER","HIRES","HITCH","HIVED",
+      "HIVES","HOARD","HOARY","HOBBY","HOBOS","HOIST","HOLDS","HOLED","HOLES","HOLLY",
+      "HOMED","HOMER","HOMES","HOMEY","HONED","HONER","HONES","HONEY","HONKS","HONOR",
+      "HOODS","HOOFS","HOOKS","HOOKY","HOOPS","HOOTS","HOPED","HOPER","HOPES","HOPPY",
+      "HORDE","HORNS","HORNY","HORSY","HOSED","HOSES","HOSTS","HOTLY","HOUND","HOURS",
+      "HOVEL","HOVER","HOWDY","HOWLS","HUBBY","HUFFS","HUFFY","HULKS","HULLS","HUMID",
+      "HUMOR","HUMPS","HUMUS","HUNCH","HUNKS","HUNKY","HUNTS","HURLS","HURLY","HURRY",
+      "HURTS","HUSKS","HUSKY","HUTCH","HYDRA","HYDRO","HYENA","HYMEN","HYMNS","HYPED",
+      "HYPER","HYPES","ICILY","ICING","ICONS","IDEAS","IDIOM","IDIOT","IDLED","IDLER",
+      "IDLES","IDOLS","IDYLL","IGLOO","IMPLY","INANE","INAPT","INBOX","INCUR","INDIE",
+      "INEPT","INERT","INFER","INGOT","INKED","INLAY","INLET","INSET","INTEL","INTER",
+      "INTRO","IONIC","IRATE","IRKED","IRONS","IRONY","ISLES","ISLET","ITCHY","ITEMS",
+      "IVORY","JACKS","JADED","JADES","JAILS","JAMBS","JAMMY","JAUNT","JAWED","JAZZY",
+      "JEANS","JEEPS","JEERS","JELLS","JELLY","JERKS","JERKY","JERRY","JESTS","JETTY",
+      "JEWEL","JIFFY","JILTS","JIMMY","JINGO","JINKS","JIVED","JIVER","JIVES","JOCKS",
+      "JOINS","JOIST","JOKED","JOKER","JOKES","JOKEY","JOLLY","JOLTS","JOLTY","JOULE",
+      "JOUST","JOWLS","JOWLY","JUICE","JUICY","JUMBO","JUMPS","JUMPY","JUNKS","JUNKY",
+      "JUROR","JUSTS","KARMA","KAYAK","KEBAB","KEELS","KEENS","KEEPS","KENDO","KERBS",
+      "KETCH","KEYED","KHAKI","KICKS","KICKY","KIDDO","KIDDY","KILLS","KILNS","KILOS",
+      "KILTS","KILTY","KINDS","KINGS","KINKS","KINKY","KIOSK","KITED","KITER","KITES",
+      "KITTY","KIWIS","KNAVE","KNEAD","KNEED","KNEEL","KNEES","KNELL","KNELT","KNIFE",
+      "KNITS","KNOBS","KNOCK","KNOLL","KNOTS","KOALA","KUDOS","LABOR","LACED","LACER",
+      "LACES","LACEY","LACKS","LADED","LADEN","LADER","LADES","LADLE","LAGER","LAIRS",
+      "LAKES","LAMAS","LAMBS","LAMED","LAMPS","LANCE","LANDS","LANES","LANKY","LAPEL",
+      "LAPSE","LARCH","LARDS","LARDY","LARGO","LARKS","LARVA","LASED","LASES","LASSO",
+      "LASTS","LATCH","LATEX","LATHE","LATTE","LAVAS","LAVED","LAVES","LAWNS","LAWNY",
+      "LAZED","LAZES","LEACH","LEADS","LEADY","LEAFS","LEAFY","LEAKS","LEAKY","LEANS",
+      "LEANT","LEAPS","LEAPT","LEASH","LEDGE","LEECH","LEEKS","LEERS","LEERY","LEFTS",
+      "LEFTY","LEGGY","LEGIT","LEMON","LEMUR","LENDS","LENTO","LEPER","LEVER","LIARS",
+      "LIBEL","LIBRA","LICIT","LICKS","LIEGE","LIENS","LIFER","LIFTS","LIKED","LIKEN",
+      "LIKER","LILAC","LIMBS","LIMED","LIMES","LIMEY","LIMOS","LIMPS","LINED","LINEN",
+      "LINER","LINTS","LINTY","LIONS","LIPID","LISPS","LISTS","LITER","LITHE","LITRE",
+      "LIVED","LIVEN","LIVER","LIVID","LLAMA","LOADS","LOAFS","LOAMS","LOAMY","LOANS",
+      "LOATH","LOBBY","LOBED","LOBES","LOCHS","LOCKS","LOCUS","LODGE","LOFTS","LOFTY",
+      "LOGIN","LOGOS","LOINS","LOLLS","LOLLY","LONER","LONGS","LOOKS","LOOMS","LOONS",
+      "LOONY","LOOPS","LOOPY","LOOTS","LOPED","LORDS","LORDY","LORRY","LOSER","LOSES",
+      "LOSSY","LOTTO","LOTUS","LOUGH","LOUIE","LOUIS","LOUSE","LOUSY","LOUTS","LOVED",
+      "LOVER","LOVES","LOWED","LOWLY","LOYAL","LUCID","LUCKS","LUCRE","LULLS","LULUS",
+      "LUMEN","LUMPS","LUMPY","LUNAR","LUNGE","LUNGS","LUPIN","LURCH","LURED","LURER",
+      "LURES","LURID","LURKS","LUSTS","LUSTY","LUTES","LUXES","LYING","LYMPH","LYNCH",
+      "LYRIC"
+    ];
+
+    const WORD_POOLS = {};
+    Object.keys(RAW_WORD_POOLS).forEach((len) => {
+      const n = Number(len);
+      WORD_POOLS[n] = Array.from(
+        new Set(
+          RAW_WORD_POOLS[n]
+            .map((w) => String(w || "").trim().toUpperCase())
+            .filter((w) => new RegExp(`^[A-Z]{${n}}$`).test(w))
+        )
+      );
+    });
+
+    const VALID_WORDS = new Set([
+      ...WORD_POOLS[5],
+      ...WORD_POOLS[6],
+      ...WORD_POOLS[7],
+      ...EXTRA_VALID_WORDS
+        .map((w) => String(w || "").trim().toUpperCase())
+        .filter((w) => /^[A-Z]{5,7}$/.test(w))
+    ]);
+
+    const MAX_ROWS = 5;
+    const STATS_KEY = "lingo_tv_show_stats_v1";
+
+    const LEVEL_CONFIG = {
+      5: { label: "5 Letters · Classic", secondsPerGuess: 45, basePrize: 100, bonusPerRow: 25, tileSize: 52, fontSize: 1.6 },
+      6: { label: "6 Letters · Bonus", secondsPerGuess: 55, basePrize: 250, bonusPerRow: 50, tileSize: 44, fontSize: 1.36 },
+      7: { label: "7 Letters · Bonus", secondsPerGuess: 65, basePrize: 450, bonusPerRow: 80, tileSize: 39, fontSize: 1.2 }
+    };
+
+    let stats = loadStats();
+    let soundEnabled = true;
+    let timerEnabled = true;
+    let onScreenKbVisible = true;
+    let bonusMode = false;
+    let currentLength = 5;
+    let targetWord = "";
+    let currentRow = 0;
+    let currentGuess = "";
+    let knownLetters = [];
+    let gameOver = false;
+    let lastRoundSummary = "";
+
+    let timeLeft = 45;
+    let timerInterval = null;
+    let lastTickSec = -1;
+
+    const boardEl = document.getElementById("board");
+    const keyboardEl = document.getElementById("keyboard");
+    const nativeInput = document.getElementById("native-input");
+    const sysKbBtn = document.getElementById("sys-kb-btn");
+    const speakBtn = document.getElementById("speak-btn");
+    const backBtn = document.getElementById("back-btn");
+    const submitGuessBtn = document.getElementById("submit-guess-btn");
+    const toggleKbBtn = document.getElementById("toggle-kb-btn");
+    const timerToggleBtn = document.getElementById("timer-toggle-btn");
+    const timerBarWrap = document.getElementById("timer-bar-wrap");
+    const helpBtn = document.getElementById("help-btn");
+    const helpModal = document.getElementById("help-modal");
+    const closeHelpBtn = document.getElementById("close-help-btn");
+    const gotItBtn = document.getElementById("got-it-btn");
+    const toastEl = document.getElementById("toast");
+    const levelTag = document.getElementById("level-tag");
+    const moneyPill = document.getElementById("money-pill");
+    const streakPill = document.getElementById("streak-pill");
+    const bonusBtn = document.getElementById("bonus-btn");
+    const soundBtn = document.getElementById("sound-btn");
+    const newGameBtn = document.getElementById("new-game-btn");
+    const playAgainBtn = document.getElementById("play-again-btn");
+    const shareBtn = document.getElementById("share-btn");
+    const timerFill = document.getElementById("timer-fill");
+    const timerReadout = document.getElementById("timer-readout");
+    const resultPanel = document.getElementById("result-panel");
+    const meaningTitle = document.getElementById("meaning-title");
+    const payoutBadge = document.getElementById("payout-badge");
+    const meaningText = document.getElementById("meaning-text");
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+
+    const KEY_ROWS = [
+      ["Q","W","E","R","T","Y","U","I","O","P"],
+      ["A","S","D","F","G","H","J","K","L"],
+      ["ENTER","Z","X","C","V","B","N","M","⌫"]
+    ];
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STATS_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            streak: Number(p.streak) || 0,
+            best: Number(p.best) || 0,
+            winnings: Number(p.winnings) || 0
+          };
+        }
+      } catch {}
+      return { streak: 0, best: 0, winnings: 0 };
+    }
+
+    function saveStats() {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch {}
+      renderHUD();
+    }
+
+    function renderHUD() {
+      streakPill.textContent = `🔥 ${stats.streak}`;
+      moneyPill.textContent = `💰 $${stats.winnings.toLocaleString()}`;
+      const cfg = LEVEL_CONFIG[currentLength];
+      levelTag.textContent = `${cfg.label} · Best ${stats.best}`;
+      bonusBtn.classList.toggle("bonus-active", bonusMode);
+      bonusBtn.textContent = bonusMode ? `${currentLength}L` : "Bonus";
+      timerToggleBtn.classList.toggle("active-mode", timerEnabled);
+      timerToggleBtn.textContent = timerEnabled ? "⏱ On" : "⏱ Off";
+      timerBarWrap.classList.toggle("hidden", !timerEnabled);
+      keyboardEl.classList.toggle("hidden", !onScreenKbVisible);
+      toggleKbBtn.textContent = onScreenKbVisible ? "Hide Keys" : "Show Keys";
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2200);
+    }
+
+    function hideResult() {
+      resultPanel.classList.add("hidden");
+      meaningTitle.textContent = "";
+      payoutBadge.textContent = "";
+      meaningText.textContent = "";
+      lastRoundSummary = "";
+    }
+
+    async function tryLoadExternalDictionaries() {
+      try {
+        const res = await fetch("./words-5.json", { cache: "no-store" });
+        if (res.ok) {
+          const words = await res.json();
+          if (Array.isArray(words)) {
+            const clean = words
+              .map((w) => String(w || "").trim().toUpperCase())
+              .filter((w) => /^[A-Z]{5}$/.test(w));
+            if (clean.length > 0) {
+              WORD_POOLS[5] = Array.from(new Set([...WORD_POOLS[5], ...clean]));
+              clean.forEach((w) => VALID_WORDS.add(w));
+            }
+          }
+        }
+      } catch {}
+
+      try {
+        const res = await fetch("./valid-words.json", { cache: "no-store" });
+        if (res.ok) {
+          const words = await res.json();
+          if (Array.isArray(words)) {
+            words.forEach((w) => {
+              const up = String(w || "").trim().toUpperCase();
+              if (/^[A-Z]{5,7}$/.test(up)) VALID_WORDS.add(up);
+            });
+          }
+        }
+      } catch {}
+    }
+
+    function isValidGuessWord(guess) {
+      if (guess === targetWord) return true;
+      return VALID_WORDS.has(guess);
+    }
+
+    // Web Audio API Sound Effects
+    let audioCtxInstance = null;
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!audioCtxInstance) audioCtxInstance = new AudioCtx();
+      if (audioCtxInstance.state === "suspended") audioCtxInstance.resume().catch(() => {});
+      return audioCtxInstance;
+    }
+
+    function playTone(freq, duration = 0.07, type = "sine", volume = 0.08, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const startAt = ctx.currentTime + delay;
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+        gain.gain.setValueAtTime(0.001, startAt);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.002, volume), startAt + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + duration + 0.02);
+      } catch {}
+    }
+
+    function playKeySound(isBackspace = false) {
+      if (isBackspace) playTone(320, 0.055, "triangle", 0.06);
+      else playTone(640, 0.045, "sine", 0.05);
+    }
+
+    function playRevealSound(status, idx) {
+      const delay = idx * 0.065;
+      if (status === "correct") playTone(880, 0.11, "triangle", 0.1, delay);
+      else if (status === "present") playTone(587.33, 0.09, "sine", 0.08, delay);
+      else playTone(280, 0.06, "sine", 0.04, delay);
+    }
+
+    function playErrorSound() {
+      playTone(190, 0.11, "sawtooth", 0.06, 0);
+      playTone(145, 0.13, "sawtooth", 0.06, 0.09);
+    }
+
+    function playTimeoutSound() {
+      playTone(392, 0.12, "triangle", 0.08, 0);
+      playTone(293.66, 0.18, "triangle", 0.08, 0.12);
+    }
+
+    function playTickSound(urgent = false) {
+      playTone(urgent ? 940 : 680, 0.055, urgent ? "triangle" : "sine", urgent ? 0.07 : 0.035);
+    }
+
+    function playTVWinFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+      notes.forEach((freq, idx) => {
+        playTone(freq, idx === notes.length - 1 ? 0.42 : 0.2, "triangle", 0.15, idx * 0.075);
+      });
+    }
+
+    function launchConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const colors = ["#16a34a","#facc15","#38bdf8","#f472b6","#fb923c","#ffffff"];
+      const pieces = Array.from({ length: 105 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * confettiCanvas.height * 0.35,
+        w: 6 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.8 + Math.random() * 4,
+        vx: -2 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: -0.15 + Math.random() * 0.3
+      }));
+      const start = performance.now();
+      function frame(now) {
+        const elapsed = now - start;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+        }
+        if (elapsed < 2700) requestAnimationFrame(frame);
+        else confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function startGuessTimer(resumeExisting = false) {
+      stopTimer();
+      if (gameOver || !timerEnabled) return;
+      const total = LEVEL_CONFIG[currentLength].secondsPerGuess;
+      if (!resumeExisting) {
+        timeLeft = total;
+      }
+      lastTickSec = Math.ceil(timeLeft);
+      updateTimerVisual(total);
+
+      timerInterval = setInterval(() => {
+        if (gameOver || !timerEnabled) {
+          stopTimer();
+          return;
+        }
+        timeLeft = Math.max(0, timeLeft - 0.2);
+        const ceilSec = Math.ceil(timeLeft);
+        if (ceilSec !== lastTickSec && ceilSec > 0 && ceilSec <= 10) {
+          playTickSound(ceilSec <= 5);
+        }
+        lastTickSec = ceilSec;
+        updateTimerVisual(total);
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleTimeExpired();
+        }
+      }, 200);
+    }
+
+    function updateTimerVisual(total) {
+      const pct = Math.max(0, (timeLeft / total) * 100);
+      timerFill.style.width = `${pct}%`;
+      timerReadout.textContent = `${timeLeft.toFixed(1)}s`;
+      timerFill.classList.remove("warn", "danger");
+      timerReadout.classList.remove("danger");
+      if (timeLeft <= 5) {
+        timerFill.classList.add("danger");
+        timerReadout.classList.add("danger");
+      } else if (timeLeft <= 12) {
+        timerFill.classList.add("warn");
+      }
+    }
+
+    function handleTimeExpired() {
+      if (gameOver) return;
+      playTimeoutSound();
+      showToast("Time's up! Moving to next row.");
+      currentRow++;
+      currentGuess = "";
+      if (currentRow >= MAX_ROWS) finishRound(false, 0);
+      else {
+        updateRowHighlights();
+        renderActiveRow();
+        startGuessTimer(false);
+      }
+    }
+
+    async function fetchAndShowMeaning(word, payout) {
+      resultPanel.classList.remove("hidden");
+      meaningTitle.textContent = word;
+      payoutBadge.textContent = payout > 0 ? `+$${payout}` : "$0";
+      meaningText.textContent = "Loading meaning...";
+      if (!navigator.onLine) {
+        meaningText.textContent = "Meaning unavailable while offline.";
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`);
+        if (!res.ok) throw new Error("Not found");
+        const data = await res.json();
+        const firstMeaning = Array.isArray(data) ? data[0]?.meanings?.[0] : null;
+        const pos = firstMeaning?.partOfSpeech ? `(${firstMeaning.partOfSpeech}) ` : "";
+        const def = firstMeaning?.definitions?.[0]?.definition;
+        meaningTitle.textContent = `${word} ${pos}`;
+        meaningText.textContent = def || "Definition not found.";
+      } catch {
+        meaningText.textContent = "Could not fetch definition right now.";
+      }
+    }
+
+    function finishRound(won, payout) {
+      gameOver = true;
+      stopTimer();
+      updateRowHighlights();
+      nativeInput.blur();
+
+      if (won) {
+        const winRowEl = document.getElementById(`row-${currentRow}`);
+        if (winRowEl) winRowEl.classList.add("win-row");
+        stats.streak += 1;
+        stats.best = Math.max(stats.best, stats.streak);
+        stats.winnings += payout;
+        saveStats();
+        lastRoundSummary = `LINGO ${currentLength}L · ${currentRow + 1}/${MAX_ROWS} · +$${payout} · 🔥${stats.streak}`;
+        playTVWinFanfare();
+        launchConfetti();
+        showToast(`LINGO! You won $${payout}!`);
+      } else {
+        stats.streak = 0;
+        saveStats();
+        lastRoundSummary = `LINGO ${currentLength}L · X/${MAX_ROWS} · No Win · 🔥${stats.streak}`;
+        showToast(`Word was: ${targetWord}`);
+      }
+
+      if (bonusMode) {
+        bonusMode = false;
+        currentLength = 5;
+        renderHUD();
+      }
+
+      fetchAndShowMeaning(targetWord, payout);
+    }
+
+    function initGame(nextBonusLength = null, autoOpenKeyboard = false) {
+      stopTimer();
+      if (nextBonusLength) currentLength = nextBonusLength;
+      else if (!bonusMode) currentLength = 5;
+
+      const pool = WORD_POOLS[currentLength] || WORD_POOLS[5];
+      targetWord = pool[Math.floor(Math.random() * pool.length)];
+      currentRow = 0;
+      currentGuess = "";
+      gameOver = false;
+      knownLetters = Array(currentLength).fill("");
+      knownLetters[0] = targetWord[0];
+
+      const cfg = LEVEL_CONFIG[currentLength];
+      boardEl.style.setProperty("--tile-size", `${cfg.tileSize}px`);
+      boardEl.style.setProperty("--tile-font", `${cfg.fontSize}rem`);
+
+      hideResult();
+      renderHUD();
+      buildBoard();
+      buildKeyboard();
+      updateRowHighlights();
+      renderActiveRow();
+      startGuessTimer(false);
+
+      if (autoOpenKeyboard) {
+        openAndroidKeyboard();
+      }
+    }
+
+    function updateRowHighlights() {
+      for (let r = 0; r < MAX_ROWS; r++) {
+        const rowEl = document.getElementById(`row-${r}`);
+        if (!rowEl) continue;
+        rowEl.classList.remove("active-row", "final-tension");
+        if (!gameOver && r === currentRow) {
+          rowEl.classList.add(r === MAX_ROWS - 1 ? "final-tension" : "active-row");
+        }
+      }
+    }
+
+    function shakeActiveRow() {
+      const rowEl = document.getElementById(`row-${currentRow}`);
+      if (!rowEl) return;
+      rowEl.classList.remove("shake");
+      void rowEl.offsetWidth;
+      rowEl.classList.add("shake");
+    }
+
+    function buildBoard() {
+      boardEl.innerHTML = "";
+      for (let r = 0; r < MAX_ROWS; r++) {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.id = `row-${r}`;
+        for (let c = 0; c < currentLength; c++) {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.id = `tile-${r}-${c}`;
+          row.appendChild(tile);
+        }
+        boardEl.appendChild(row);
+      }
+    }
+
+    function buildKeyboard() {
+      keyboardEl.innerHTML = "";
+      KEY_ROWS.forEach((keys) => {
+        const row = document.createElement("div");
+        row.className = "kb-row";
+        keys.forEach((k) => {
+          const btn = document.createElement("button");
+          btn.className = "key" + (k.length > 1 ? " wide" : "");
+          btn.textContent = k;
+          btn.dataset.key = k;
+          btn.addEventListener("click", () => handleKey(k));
+          row.appendChild(btn);
+        });
+        keyboardEl.appendChild(row);
+      });
+    }
+
+    function renderActiveRow() {
+      if (gameOver || currentRow >= MAX_ROWS) return;
+      for (let c = 0; c < currentLength; c++) {
+        const tile = document.getElementById(`tile-${currentRow}-${c}`);
+        if (currentGuess[c]) {
+          tile.textContent = currentGuess[c];
+          tile.className = "tile filled pop";
+          setTimeout(() => tile.classList.remove("pop"), 120);
+        } else if (knownLetters[c]) {
+          tile.textContent = knownLetters[c];
+          tile.className = "tile hint";
+        } else {
+          tile.textContent = "";
+          tile.className = "tile";
+        }
+      }
+    }
+
+    function handleKey(key) {
+      if (gameOver) return;
+      if (navigator.vibrate) navigator.vibrate(8);
+
+      if (key === "⌫" || key === "BACKSPACE") {
+        playKeySound(true);
+        currentGuess = currentGuess.slice(0, -1);
+        renderActiveRow();
+        return;
+      }
+      if (key === "ENTER") {
+        submitGuess();
+        return;
+      }
+      if (/^[A-Z]$/.test(key) && currentGuess.length < currentLength) {
+        playKeySound(false);
+        currentGuess += key;
+        renderActiveRow();
+      }
+    }
+
+    function submitGuess() {
+      if (currentGuess.length < currentLength) {
+        playErrorSound();
+        shakeActiveRow();
+        showToast(`Please enter ${currentLength} letters`);
+        return;
+      }
+
+      if (!isValidGuessWord(currentGuess)) {
+        playErrorSound();
+        shakeActiveRow();
+        showToast("Not in word dictionary");
+        return;
+      }
+
+      const statuses = evaluateGuess(currentGuess, targetWord);
+      for (let c = 0; c < currentLength; c++) {
+        const tile = document.getElementById(`tile-${currentRow}-${c}`);
+        tile.textContent = currentGuess[c];
+        tile.className = `tile ${statuses[c]}`;
+        if (statuses[c] === "correct") knownLetters[c] = currentGuess[c];
+        updateKeyColor(currentGuess[c], statuses[c]);
+        playRevealSound(statuses[c], c);
+      }
+
+      if (currentGuess === targetWord) {
+        const cfg = LEVEL_CONFIG[currentLength];
+        const remainingRows = Math.max(0, MAX_ROWS - 1 - currentRow);
+        const speedBonus = timerEnabled ? Math.round(timeLeft * 3) : 0;
+        const payout = cfg.basePrize + remainingRows * cfg.bonusPerRow + speedBonus;
+        finishRound(true, payout);
+        return;
+      }
+
+      currentRow++;
+      currentGuess = "";
+      if (currentRow >= MAX_ROWS) finishRound(false, 0);
+      else {
+        updateRowHighlights();
+        renderActiveRow();
+        startGuessTimer(false);
+      }
+    }
+
+    function evaluateGuess(guess, target) {
+      const result = Array(currentLength).fill("absent");
+      const counts = {};
+      for (let i = 0; i < currentLength; i++) {
+        if (guess[i] === target[i]) result[i] = "correct";
+        else counts[target[i]] = (counts[target[i]] || 0) + 1;
+      }
+      for (let i = 0; i < currentLength; i++) {
+        if (result[i] !== "correct" && counts[guess[i]] > 0) {
+          result[i] = "present";
+          counts[guess[i]]--;
+        }
+      }
+      return result;
+    }
+
+    function updateKeyColor(letter, status) {
+      const btn = document.querySelector(`.key[data-key="${letter}"]`);
+      if (!btn) return;
+      const rank = { correct: 3, present: 2, absent: 1 };
+      const current = btn.dataset.status ? rank[btn.dataset.status] : 0;
+      if (rank[status] > current) {
+        btn.dataset.status = status;
+        btn.classList.remove("correct", "present", "absent");
+        btn.classList.add(status);
+      }
+    }
+
+    function openAndroidKeyboard() {
+      if (gameOver) return;
+      nativeInput.value = "";
+      nativeInput.focus({ preventScroll: true });
+      nativeInput.click();
+    }
+
+    // Voice / Speak Your Guess support with timer hold while listening
+    const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let activeRecognizer = null;
+
+    function startSpeakingGuess() {
+      if (gameOver) return;
+      if (!SpeechRecognitionCtor) {
+        showToast("Voice input not supported in this browser");
+        return;
+      }
+
+      try {
+        if (activeRecognizer) {
+          activeRecognizer.stop();
+          activeRecognizer = null;
+        }
+        const wasTimerRunning = Boolean(timerInterval);
+        stopTimer();
+
+        const rec = new SpeechRecognitionCtor();
+        activeRecognizer = rec;
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+
+        speakBtn.classList.add("listening");
+        speakBtn.textContent = "🎙 Listening...";
+        showToast("Say your word now...");
+
+        rec.onresult = (event) => {
+          const transcripts = [];
+          for (let i = 0; i < event.results.length; i++) {
+            for (let j = 0; j < event.results[i].length; j++) {
+              transcripts.push(event.results[i][j].transcript);
+            }
+          }
+          const combined = transcripts.join(" ").toUpperCase();
+          const shouldSubmitNow = /\b(ENTER|CHECK|SUBMIT|GO)\b/.test(combined);
+          const cleaned = combined
+            .replace(/\b(ENTER|CHECK|SUBMIT|GO|WORD|GUESS)\b/g, "")
+            .replace(/[^A-Z]/g, "");
+
+          if (cleaned.length > 0) {
+            currentGuess = cleaned.slice(0, currentLength);
+            renderActiveRow();
+            playKeySound(false);
+            showToast(`Heard: ${currentGuess}`);
+            if (shouldSubmitNow && currentGuess.length === currentLength) {
+              setTimeout(() => submitGuess(), 250);
+            }
+          } else {
+            showToast("Didn't catch letters — try again");
+          }
+        };
+
+        rec.onerror = () => {
+          showToast("Could not hear speech — try again");
+        };
+
+        rec.onend = () => {
+          activeRecognizer = null;
+          speakBtn.classList.remove("listening");
+          speakBtn.textContent = "🎤 Speak";
+          if (!gameOver && timerEnabled && wasTimerRunning) {
+            startGuessTimer(true);
+          }
+        };
+
+        rec.start();
+      } catch {
+        speakBtn.classList.remove("listening");
+        speakBtn.textContent = "🎤 Speak";
+        if (!gameOver && timerEnabled) startGuessTimer(true);
+        showToast("Microphone permission needed");
+      }
+    }
+
+    function openHelp() { helpModal.classList.remove("hidden"); }
+    function closeHelp() { helpModal.classList.add("hidden"); }
+
+    helpBtn.addEventListener("click", openHelp);
+    closeHelpBtn.addEventListener("click", closeHelp);
+    gotItBtn.addEventListener("click", closeHelp);
+    helpModal.addEventListener("click", (e) => {
+      if (e.target === helpModal) closeHelp();
+    });
+
+    nativeInput.addEventListener("input", () => {
+      if (gameOver) return;
+      const val = nativeInput.value.toUpperCase().replace(/[^A-Z]/g, "");
+      if (val.length > 0) {
+        for (const ch of val) {
+          if (currentGuess.length < currentLength) {
+            playKeySound(false);
+            currentGuess += ch;
+          }
+        }
+        renderActiveRow();
+      }
+      nativeInput.value = "";
+    });
+
+    nativeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        handleKey("BACKSPACE");
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        handleKey("ENTER");
+      }
+    });
+
+    boardEl.addEventListener("click", openAndroidKeyboard);
+    sysKbBtn.addEventListener("click", openAndroidKeyboard);
+    speakBtn.addEventListener("click", startSpeakingGuess);
+    backBtn.addEventListener("click", () => handleKey("BACKSPACE"));
+    submitGuessBtn.addEventListener("click", submitGuess);
+
+    toggleKbBtn.addEventListener("click", () => {
+      onScreenKbVisible = !onScreenKbVisible;
+      renderHUD();
+    });
+
+    timerToggleBtn.addEventListener("click", () => {
+      timerEnabled = !timerEnabled;
+      renderHUD();
+      if (!gameOver) {
+        if (timerEnabled) startGuessTimer(true);
+        else stopTimer();
+      }
+      showToast(timerEnabled ? "Timer enabled" : "Timer off (relaxed mode)");
+    });
+
+    bonusBtn.addEventListener("click", () => {
+      if (!bonusMode) {
+        bonusMode = true;
+        initGame(6, true);
+        showToast("Bonus Round: 6 Letters");
+      } else if (currentLength === 6) {
+        initGame(7, true);
+        showToast("Bonus Round: 7 Letters");
+      } else {
+        bonusMode = false;
+        initGame(5, true);
+        showToast("Back to 5 Letters");
+      }
+    });
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+      if (soundEnabled) playTone(660, 0.08, "triangle", 0.08);
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      if (!lastRoundSummary) return;
+      try {
+        await navigator.clipboard.writeText(lastRoundSummary);
+        showToast("Result copied!");
+      } catch {
+        showToast(lastRoundSummary);
+      }
+    });
+
+    playAgainBtn.addEventListener("click", () => initGame(5, true));
+    newGameBtn.addEventListener("click", () => initGame(5, true));
+
+    document.addEventListener("keydown", (e) => {
+      if (!helpModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeHelp();
+        return;
+      }
+      if (document.activeElement === nativeInput) return;
+      handleKey(e.key.toUpperCase());
+    });
+
+    (async () => {
+      await tryLoadExternalDictionaries();
+      initGame(5, false);
+    })();
+  </script>
+</body>
+</html>
