@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#121213" />
-  <title>Lingo</title>
+  <meta name="theme-color" content="#0b1d4d" />
+  <title>Lingo — TV Game Show Edition</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,15 +16,15 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #121318;
-      color: #f8fafc;
+      background: radial-gradient(circle at top, #173b8a 0%, #0b193d 55%, #071029 100%);
+      color: #ffffff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       gap: 8px;
-      padding: 10px 8px 18px;
+      padding: 10px 8px 20px;
     }
 
     header {
@@ -33,33 +33,37 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #2d3246;
+      border-bottom: 2px solid #2a52a8;
       padding-bottom: 8px;
       gap: 6px;
     }
 
-    .brand-logo {
+    /* Classic TV Lingo Logo Badge */
+    .tv-logo {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
-    .brand-text {
+    .tv-wordmark {
       display: flex;
       flex-direction: column;
     }
 
-    h1 {
-      font-size: 1.2rem;
+    .tv-wordmark-top {
+      font-size: 1.25rem;
+      font-weight: 900;
       letter-spacing: 0.14rem;
-      line-height: 1.05;
-      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 2px 0 #091538, 0 0 12px rgba(250, 204, 21, 0.35);
     }
 
     .level-tag {
       font-size: 0.68rem;
-      color: #93c5fd;
-      font-weight: 700;
+      color: #fde047;
+      font-weight: 800;
+      letter-spacing: 0.04rem;
       margin-top: 2px;
     }
 
@@ -72,41 +76,41 @@
     }
 
     .stat-pill {
-      background: #1e2233;
-      border: 1px solid #353b57;
+      background: #0d2254;
+      border: 1px solid #3562c2;
       border-radius: 8px;
       padding: 5px 7px;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    .streak-pill { color: #fbbf24; }
+    .streak-pill { color: #fde047; }
     .money-pill  { color: #4ade80; }
 
     .btn {
-      background: #252a3f;
-      color: #f8fafc;
-      border: 1px solid #3d4463;
+      background: #143375;
+      color: #ffffff;
+      border: 1px solid #3d6dd1;
       border-radius: 8px;
       padding: 6px 8px;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .btn:active { transform: scale(0.97); }
 
     .btn.active-mode {
-      background: #1e3a5f;
-      border-color: #60a5fa;
-      color: #dbeafe;
+      background: #15803d;
+      border-color: #4ade80;
+      color: #ffffff;
     }
 
     .btn.bonus-active {
-      background: #6b2b12;
-      border-color: #fb923c;
-      color: #ffedd5;
+      background: #b45309;
+      border-color: #facc15;
+      color: #fef9c3;
     }
 
     .timer-bar-wrap {
@@ -121,9 +125,9 @@
 
     .timer-track {
       flex: 1;
-      height: 8px;
-      background: #202436;
-      border: 1px solid #343a54;
+      height: 9px;
+      background: #09173b;
+      border: 1px solid #345ec0;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -135,7 +139,7 @@
       transition: width 0.2s linear, background-color 0.2s ease;
     }
 
-    .timer-fill.warn { background: #f59e0b; }
+    .timer-fill.warn { background: #eab308; }
     .timer-fill.danger { background: #ef4444; }
 
     .timer-readout {
@@ -144,7 +148,7 @@
       font-variant-numeric: tabular-nums;
       font-weight: 800;
       font-size: 0.82rem;
-      color: #e2e8f0;
+      color: #fef08a;
     }
 
     .timer-readout.danger { color: #f87171; }
@@ -152,17 +156,18 @@
     .toast {
       position: fixed;
       top: 76px;
-      background: #f8fafc;
-      color: #121318;
-      font-weight: 800;
-      font-size: 0.9rem;
+      background: #fef08a;
+      color: #091538;
+      font-weight: 900;
+      font-size: 0.92rem;
       padding: 9px 16px;
       border-radius: 9px;
-      z-index: 30;
+      border: 2px solid #eab308;
+      z-index: 40;
       transition: opacity 0.2s;
       max-width: 92vw;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .toast.hidden {
@@ -191,15 +196,29 @@
       gap: 5px;
       justify-content: center;
       border-radius: 8px;
+      padding: 2px;
     }
 
     .row.active-row {
-      outline: 2px solid rgba(147, 197, 253, 0.35);
+      outline: 2px solid #fde047;
       outline-offset: 2px;
+      background: rgba(250, 204, 21, 0.07);
     }
 
     .row.final-tension {
-      outline: 2px solid rgba(251, 191, 36, 0.6);
+      outline: 2px solid #fb923c;
+      outline-offset: 2px;
+      background: rgba(251, 146, 60, 0.12);
+    }
+
+    @keyframes winBounce {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+    }
+
+    .row.win-row {
+      animation: winBounce 0.45s ease 2;
+      outline: 2px solid #4ade80;
       outline-offset: 2px;
     }
 
@@ -212,36 +231,82 @@
     .row.shake { animation: shakeRow 0.28s ease; }
 
     .tile {
-      width: var(--tile-size, 50px);
-      height: var(--tile-size, 50px);
-      border: 2px solid #3c425e;
-      background: #181c2b;
+      width: var(--tile-size, 52px);
+      height: var(--tile-size, 52px);
+      border: 2px solid #3c6be0;
+      background: #0b1e4d;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: var(--tile-font, 1.55rem);
-      font-weight: 800;
+      font-size: var(--tile-font, 1.6rem);
+      font-weight: 900;
       text-transform: uppercase;
       border-radius: 7px;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.35);
       transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .tile.pop { transform: scale(1.06); }
-    .tile.filled { border-color: #94a3b8; }
-    .tile.hint { color: #94a3b8; }
-    .tile.correct { background: #2e7d32; border-color: #4ade80; color: #ffffff; }
-    .tile.present { background: #d97706; border-color: #fbbf24; color: #ffffff; }
-    .tile.absent  { background: #323647; border-color: #323647; color: #cbd5e1; }
+    .tile.filled { border-color: #fde047; background: #122c6b; }
+    .tile.hint { color: #93c5fd; }
+    .tile.correct { background: #16a34a; border-color: #86efac; color: #ffffff; }
+    .tile.present { background: #eab308; border-color: #fef08a; color: #091538; }
+    .tile.absent  { background: #17254d; border-color: #243970; color: #94a3b8; }
+
+    /* Big Accessible Action Bar */
+    .access-bar {
+      width: 100%;
+      max-width: 460px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.65fr 1.15fr;
+      gap: 5px;
+    }
+
+    .big-action-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 2px solid #4b7be5;
+      background: #102a69;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .big-action-btn:active { transform: scale(0.97); }
+
+    .big-action-btn.speak-btn {
+      background: #1d3f8f;
+      border-color: #fde047;
+      color: #fef08a;
+    }
+
+    .big-action-btn.speak-btn.listening {
+      background: #b91c1c;
+      border-color: #fca5a5;
+      color: #ffffff;
+    }
+
+    .big-action-btn.submit-btn {
+      background: #15803d;
+      border-color: #86efac;
+      color: #ffffff;
+    }
 
     .result-panel {
       width: 100%;
-      background: #1b2032;
-      border: 1px solid #3c4463;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      line-height: 1.42;
-      color: #f1f5f9;
+      background: #0d2357;
+      border: 2px solid #eab308;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      line-height: 1.44;
+      color: #f8fafc;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .result-panel.hidden { display: none; }
@@ -254,13 +319,13 @@
       margin-bottom: 4px;
     }
 
-    .payout-badge { font-weight: 800; color: #4ade80; }
-    .meaning-title { font-weight: 800; color: #93c5fd; font-size: 0.94rem; }
+    .payout-badge { font-weight: 900; color: #4ade80; font-size: 0.96rem; }
+    .meaning-title { font-weight: 900; color: #fde047; font-size: 0.98rem; }
 
     .result-actions {
       display: flex;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .sub-helper {
@@ -270,16 +335,16 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.76rem;
-      color: #94a3b8;
+      color: #bfdbfe;
       padding: 0 2px;
     }
 
     .link-btn {
       background: none;
       border: none;
-      color: #93c5fd;
+      color: #fde047;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       text-decoration: underline;
     }
@@ -303,21 +368,96 @@
     .key {
       flex: 1;
       min-width: 0;
-      height: 36px;
-      background: #4b5270;
+      height: 38px;
+      background: #274c9e;
       color: #ffffff;
-      border: none;
+      border: 1px solid #4875d6;
       border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .key:active { transform: scale(0.95); filter: brightness(1.15); }
-    .key.wide { flex: 1.45; font-size: 0.7rem; }
-    .key.correct { background: #2e7d32; }
-    .key.present { background: #d97706; }
-    .key.absent  { background: #272b3b; color: #94a3b8; }
+    .key.wide { flex: 1.45; font-size: 0.72rem; }
+    .key.correct { background: #16a34a; border-color: #86efac; }
+    .key.present { background: #eab308; border-color: #fef08a; color: #091538; }
+    .key.absent  { background: #112047; border-color: #1f356e; color: #93c5fd; }
+
+    /* How to Play Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 28, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #0e2459;
+      border: 2px solid #eab308;
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #f8fafc;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2b52a8;
+      padding-bottom: 8px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .sample-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .mini-tile {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .mini-tile.green { background: #16a34a; border: 1px solid #86efac; color: #fff; }
+    .mini-tile.amber { background: #eab308; border: 1px solid #fef08a; color: #091538; }
+    .mini-tile.grey  { background: #17254d; border: 1px solid #3c6be0; color: #94a3b8; }
+
+    .modal-notes {
+      font-size: 0.84rem;
+      line-height: 1.44;
+      color: #e2e8f0;
+      padding-left: 16px;
+    }
+
+    .modal-notes li { margin-bottom: 5px; }
 
     #native-input {
       position: fixed;
@@ -341,23 +481,28 @@
 </head>
 <body>
   <header>
-    <div class="brand-logo">
-      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="#182236" stroke="#4ade80" stroke-width="2"/>
-        <rect x="5" y="6" width="8" height="8" rx="2" fill="#2e7d32"/>
-        <rect x="15" y="6" width="8" height="8" rx="2" fill="#d97706"/>
-        <rect x="5" y="16" width="18" height="6" rx="2" fill="#334155"/>
-        <text x="9" y="12.5" fill="#fff" font-size="6.5" font-weight="800" font-family="system-ui">L</text>
+    <div class="tv-logo">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#091942" stroke="#facc15" stroke-width="2.5"/>
+        <rect x="5" y="6" width="12" height="11" rx="2.5" fill="#16a34a" stroke="#86efac" stroke-width="1"/>
+        <rect x="19" y="6" width="12" height="11" rx="2.5" fill="#eab308" stroke="#fef08a" stroke-width="1"/>
+        <rect x="5" y="19" width="12" height="11" rx="2.5" fill="#eab308" stroke="#fef08a" stroke-width="1"/>
+        <rect x="19" y="19" width="12" height="11" rx="2.5" fill="#16a34a" stroke="#86efac" stroke-width="1"/>
+        <text x="11" y="14.2" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900" font-family="system-ui">L</text>
+        <text x="25" y="14.2" text-anchor="middle" fill="#091538" font-size="8.5" font-weight="900" font-family="system-ui">I</text>
+        <text x="11" y="27.2" text-anchor="middle" fill="#091538" font-size="8.5" font-weight="900" font-family="system-ui">N</text>
+        <text x="25" y="27.2" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900" font-family="system-ui">G</text>
       </svg>
-      <div class="brand-text">
-        <h1>LINGO</h1>
-        <div id="level-tag" class="level-tag">5 Letters · Classic</div>
+      <div class="tv-wordmark">
+        <span class="tv-wordmark-top">LINGO</span>
+        <span id="level-tag" class="level-tag">5 Letters · Classic</span>
       </div>
     </div>
 
     <div class="header-right">
       <div id="money-pill" class="stat-pill money-pill">💰 $0</div>
       <div id="streak-pill" class="stat-pill streak-pill">🔥 0</div>
+      <button id="help-btn" class="btn" title="How to Play">?</button>
       <button id="timer-toggle-btn" class="btn active-mode" title="Toggle Timer">⏱ On</button>
       <button id="bonus-btn" class="btn" title="Optional 6/7-letter bonus word">Bonus</button>
       <button id="sound-btn" class="btn" aria-label="Toggle Sound">🔊</button>
@@ -376,6 +521,14 @@
 
   <main>
     <div id="board" class="board" title="Tap board to open Android keyboard"></div>
+
+    <div class="access-bar">
+      <button id="sys-kb-btn" class="big-action-btn">⌨️ Keyboard</button>
+      <button id="speak-btn" class="big-action-btn speak-btn">🎤 Speak</button>
+      <button id="back-btn" class="big-action-btn" title="Delete last letter">⌫</button>
+      <button id="submit-guess-btn" class="big-action-btn submit-btn">✓ Check</button>
+    </div>
+
     <div id="result-panel" class="result-panel hidden">
       <div class="result-top">
         <span id="meaning-title" class="meaning-title"></span>
@@ -384,704 +537,47 @@
       <div id="meaning-text"></div>
       <div class="result-actions">
         <button id="share-btn" class="btn">Copy Result</button>
-        <button id="play-again-btn" class="btn active-mode">Play Next</button>
+        <button id="play-again-btn" class="btn active-mode">Play Next Word</button>
       </div>
     </div>
   </main>
 
   <div class="sub-helper">
-    <span>Mostly 5-letter words · Tap tiles for Phone KB</span>
-    <div>
-      <button id="sys-kb-btn" class="link-btn">⌨️ Phone KB</button>
-      ·
-      <button id="toggle-kb-btn" class="link-btn">Hide Keys</button>
-    </div>
+    <span>Tap board or ⌨️ Keyboard · Say guess with 🎤 Speak</span>
+    <button id="toggle-kb-btn" class="link-btn">Hide Keys</button>
   </div>
 
   <div id="keyboard" class="keyboard"></div>
-  <input id="native-input" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" />
-  <canvas id="confetti-canvas"></canvas>
 
-  <script>
-    // Curated everyday 5-letter target pool (high win-rate, TV-show style) + optional 6/7-letter bonus pools
-    const WORD_POOLS = {
-      5: [
-        "APPLE","BREAD","CHAIR","DANCE","EAGLE","FLAME","GRAPE","HOUSE","LIGHT","MANGO",
-        "NIGHT","OCEAN","PIANO","QUEEN","RIVER","SMILE","STONE","TIGER","WATER","WORLD",
-        "ABOUT","ABOVE","ACTOR","ADMIT","ADULT","AFTER","AGAIN","AGREE","AHEAD","ALARM",
-        "ALBUM","ALERT","ALIKE","ALIVE","ALLOW","ALONE","ALONG","AMONG","ANGER","ANGLE",
-        "ANGRY","APART","APPLY","ARENA","ARGUE","ARISE","ASIDE","AUDIO","AVOID","AWARD",
-        "AWARE","BASIC","BEACH","BEGAN","BEGIN","BEING","BELOW","BENCH","BIRTH","BLACK",
-        "BLAME","BLIND","BLOCK","BLOOD","BOARD","BOOST","BOUND","BRAIN","BRAND","BREAK",
-        "BRING","BROAD","BROWN","BUILD","BUILT","BUYER","CABLE","CARRY","CATCH","CAUSE",
-        "CHAIN","CHART","CHASE","CHEAP","CHECK","CHEST","CHIEF","CHILD","CIVIL","CLAIM",
-        "CLASS","CLEAN","CLEAR","CLICK","CLOCK","CLOSE","COACH","COAST","COULD","COUNT",
-        "COURT","COVER","CRAFT","CRASH","CREAM","CRIME","CROSS","CROWD","CROWN","CURVE",
-        "CYCLE","DAILY","DEATH","DELAY","DEPTH","DOING","DOUBT","DOZEN","DRAFT","DRAMA",
-        "DREAM","DRESS","DRINK","DRIVE","EARLY","EARTH","EIGHT","ELITE","EMPTY","ENEMY",
-        "ENJOY","ENTER","ENTRY","EQUAL","ERROR","EVENT","EVERY","EXACT","EXIST","EXTRA",
-        "FAITH","FALSE","FAULT","FIBER","FIELD","FIFTH","FIFTY","FIGHT","FINAL","FIRST",
-        "FIXED","FLASH","FLEET","FLOOR","FLUID","FOCUS","FORCE","FORTH","FORTY","FORUM",
-        "FOUND","FRAME","FRESH","FRONT","FRUIT","FULLY","FUNNY","GIANT","GIVEN","GLASS",
-        "GLOBE","GOING","GRACE","GRADE","GRAND","GRANT","GRASS","GREAT","GREEN","GROSS",
-        "GROUP","GROWN","GUARD","GUESS","GUEST","GUIDE","HAPPY","HEART","HEAVY","HORSE",
-        "HOTEL","HUMAN","IDEAL","IMAGE","INDEX","INNER","INPUT","ISSUE","JOINT","JUDGE",
-        "KNOWN","LABEL","LARGE","LASER","LATER","LAUGH","LAYER","LEARN","LEASE","LEAST",
-        "LEAVE","LEGAL","LEVEL","LIMIT","LINKS","LIVES","LOCAL","LOGIC","LOOSE","LOWER",
-        "LUCKY","LUNCH","MAGIC","MAJOR","MAKER","MARCH","MATCH","MAYBE","MAYOR","MEANT",
-        "MEDIA","METAL","MIGHT","MINOR","MIXED","MODEL","MONEY","MONTH","MORAL","MOTOR",
-        "MOUNT","MOUSE","MOUTH","MOVIE","MUSIC","NEEDS","NEVER","NEWLY","NOISE","NORTH",
-        "NOTED","NOVEL","NURSE","OCCUR","OFFER","OFTEN","ORDER","OTHER","PAINT","PANEL",
-        "PAPER","PARTY","PEACE","PHASE","PHONE","PHOTO","PIECE","PILOT","PITCH","PLACE",
-        "PLAIN","PLANE","PLANT","PLATE","POINT","POUND","POWER","PRESS","PRICE","PRIDE",
-        "PRIME","PRINT","PRIOR","PRIZE","PROOF","PROUD","PROVE","QUICK","QUIET","QUITE",
-        "RADIO","RAISE","RANGE","RAPID","RATIO","REACH","READY","REFER","RIGHT","RIVAL",
-        "RIVER","ROUGH","ROUND","ROUTE","ROYAL","RURAL","SCALE","SCENE","SCOPE","SCORE",
-        "SENSE","SERVE","SEVEN","SHALL","SHAPE","SHARE","SHARP","SHEET","SHELF","SHELL",
-        "SHIFT","SHIRT","SHOCK","SHOOT","SHORT","SHOWN","SIGHT","SINCE","SIXTH","SIXTY",
-        "SKILL","SLEEP","SLIDE","SMALL","SMART","SMOKE","SOLID","SOLVE","SORRY","SOUND",
-        "SOUTH","SPACE","SPARE","SPEAK","SPEED","SPEND","SPENT","SPLIT","SPOKE","SPORT",
-        "STAFF","STAGE","STAKE","STAND","START","STATE","STEAM","STEEL","STICK","STILL",
-        "STOCK","STONE","STOOD","STORE","STORY","STRIP","STUCK","STUDY","STUFF","STYLE",
-        "SUGAR","SUITE","SUPER","SWEET","TABLE","TAKEN","TASTE","TEACH","TEETH","THANK",
-        "THEFT","THEIR","THEME","THERE","THESE","THICK","THING","THINK","THIRD","THOSE",
-        "THREE","THREW","THROW","TIGHT","TIMES","TIRED","TITLE","TODAY","TOPIC","TOTAL",
-        "TOUCH","TOUGH","TOWER","TRACK","TRADE","TRAIN","TREAT","TREND","TRIAL","TRIED",
-        "TRUCK","TRULY","TRUST","TRUTH","TWICE","UNDER","UNION","UNTIL","UPPER","UPSET",
-        "URBAN","USAGE","USUAL","VALID","VALUE","VIDEO","VIRUS","VISIT","VITAL","VOCAL",
-        "WASTE","WATCH","WHEEL","WHERE","WHICH","WHILE","WHITE","WHOLE","WHOSE","WOMAN",
-        "WOMEN","WORLD","WORRY","WORSE","WORST","WORTH","WOULD","WOUND","WRITE","WRONG",
-        "YIELD","YOUNG","ZEBRA"
-      ],
-      6: [
-        "BRIDGE","CASTLE","DANGER","FALCON","GARDEN","HARBOR","ISLAND","JUNGLE","MAGNET",
-        "POCKET","ROCKET","SILVER","TEMPLE","VOYAGE","ANCHOR","BASKET","CANDLE","DOCTOR",
-        "ENGINE","FINGER","HAMMER","JACKET","LADDER","MIRROR","NUMBER","OBJECT","PALACE",
-        "RABBIT","SHADOW","TARGET","VELVET","WINDOW","ARTIST","BOTTLE","CAMERA","DESERT",
-        "FABRIC","GOLDEN","INSECT","JELLY","KETTLE","MARKET","NAPKIN","PLANET","RECORD",
-        "SUMMIT","TICKET","BRONZE","FREEDOM","GALAXY","JOURNEY","LIBRARY","SHELTER","VICTORY"
-      ],
-      7: [
-        "CABINET","DIAMOND","ECLIPSE","GLACIER","HARMONY","JOURNEY","LANTERN","MONUMENT",
-        "NOTEBOOK","ORCHARD","PIONEER","RAINBOW","THUNDER","FORTUNE","HORIZON","QUARTER",
-        "MIDNIGHT"
-      ]
-    };
+  <!-- How to Play Modal -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play TV Lingo</h2>
+        <button id="close-help-btn" class="btn">✕</button>
+      </div>
 
-    const MAX_ROWS = 5;
-    const STATS_KEY = "lingo_senior_stats_v2";
+      <div class="sample-row">
+        <span class="mini-tile green">A</span>
+        <span><strong>Green:</strong> Right letter in the right spot.</span>
+      </div>
+      <div class="sample-row">
+        <span class="mini-tile amber">L</span>
+        <span><strong>Yellow:</strong> Right letter, wrong spot.</span>
+      </div>
+      <div class="sample-row">
+        <span class="mini-tile grey">Z</span>
+        <span><strong>Dark Blue:</strong> Letter is not in the word.</span>
+      </div>
 
-    // Generous timers and clear 5-letter default
-    const LEVEL_CONFIG = {
-      5: { label: "5 Letters · Classic", secondsPerGuess: 45, basePrize: 100, bonusPerRow: 25, tileSize: 50, fontSize: 1.55 },
-      6: { label: "6 Letters · Bonus", secondsPerGuess: 55, basePrize: 250, bonusPerRow: 50, tileSize: 43, fontSize: 1.32 },
-      7: { label: "7 Letters · Bonus", secondsPerGuess: 65, basePrize: 450, bonusPerRow: 80, tileSize: 38, fontSize: 1.18 }
-    };
+      <ul class="modal-notes">
+        <li>You have <strong>5 tries</strong> to solve the word, starting with the <strong>first letter</strong> shown.</li>
+        <li>Tap <strong>⌨️ Keyboard</strong> or the tiles to use your Android keyboard, or tap <strong>🎤 Speak</strong> to say your guess aloud.</li>
+        <li>Toggle <strong>⏱ On/Off</strong> anytime for relaxed play, or tap <strong>Bonus</strong> for 6- or 7-letter cash rounds.</li>
+      </ul>
 
-    let stats = loadStats();
-    let soundEnabled = true;
-    let timerEnabled = true;
-    let onScreenKbVisible = true;
-    let bonusMode = false;
-    let currentLength = 5;
-    let targetWord = "";
-    let currentRow = 0;
-    let currentGuess = "";
-    let knownLetters = [];
-    let gameOver = false;
-    let lastRoundSummary = "";
+      <button id="got-it-btn" class="btn active-mode" style="padding:9px 12px;font-size:0.9rem;">Got It — Let's Play!</button>
+    </div>
+  </div>
 
-    let timeLeft = 45;
-    let timerInterval = null;
-    let lastTickSec = -1;
-
-    const boardEl = document.getElementById("board");
-    const keyboardEl = document.getElementById("keyboard");
-    const nativeInput = document.getElementById("native-input");
-    const sysKbBtn = document.getElementById("sys-kb-btn");
-    const toggleKbBtn = document.getElementById("toggle-kb-btn");
-    const timerToggleBtn = document.getElementById("timer-toggle-btn");
-    const timerBarWrap = document.getElementById("timer-bar-wrap");
-    const toastEl = document.getElementById("toast");
-    const levelTag = document.getElementById("level-tag");
-    const moneyPill = document.getElementById("money-pill");
-    const streakPill = document.getElementById("streak-pill");
-    const bonusBtn = document.getElementById("bonus-btn");
-    const soundBtn = document.getElementById("sound-btn");
-    const newGameBtn = document.getElementById("new-game-btn");
-    const playAgainBtn = document.getElementById("play-again-btn");
-    const shareBtn = document.getElementById("share-btn");
-    const timerFill = document.getElementById("timer-fill");
-    const timerReadout = document.getElementById("timer-readout");
-    const resultPanel = document.getElementById("result-panel");
-    const meaningTitle = document.getElementById("meaning-title");
-    const payoutBadge = document.getElementById("payout-badge");
-    const meaningText = document.getElementById("meaning-text");
-    const confettiCanvas = document.getElementById("confetti-canvas");
-    const confettiCtx = confettiCanvas.getContext("2d");
-
-    const KEY_ROWS = [
-      ["Q","W","E","R","T","Y","U","I","O","P"],
-      ["A","S","D","F","G","H","J","K","L"],
-      ["ENTER","Z","X","C","V","B","N","M","⌫"]
-    ];
-
-    function loadStats() {
-      try {
-        const raw = localStorage.getItem(STATS_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          return {
-            streak: Number(p.streak) || 0,
-            best: Number(p.best) || 0,
-            winnings: Number(p.winnings) || 0
-          };
-        }
-      } catch {}
-      return { streak: 0, best: 0, winnings: 0 };
-    }
-
-    function saveStats() {
-      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch {}
-      renderHUD();
-    }
-
-    function renderHUD() {
-      streakPill.textContent = `🔥 ${stats.streak}`;
-      moneyPill.textContent = `💰 $${stats.winnings.toLocaleString()}`;
-      const cfg = LEVEL_CONFIG[currentLength];
-      levelTag.textContent = `${cfg.label} · Best ${stats.best}`;
-      bonusBtn.classList.toggle("bonus-active", bonusMode);
-      bonusBtn.textContent = bonusMode ? `${currentLength}L` : "Bonus";
-      timerToggleBtn.classList.toggle("active-mode", timerEnabled);
-      timerToggleBtn.textContent = timerEnabled ? "⏱ On" : "⏱ Off";
-      timerBarWrap.classList.toggle("hidden", !timerEnabled);
-      keyboardEl.classList.toggle("hidden", !onScreenKbVisible);
-      toggleKbBtn.textContent = onScreenKbVisible ? "Hide Keys" : "Show Keys";
-    }
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.remove("hidden");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2100);
-    }
-
-    function hideResult() {
-      resultPanel.classList.add("hidden");
-      meaningTitle.textContent = "";
-      payoutBadge.textContent = "";
-      meaningText.textContent = "";
-      lastRoundSummary = "";
-    }
-
-    // Optional hook: if a local words-5.json (generated from free dictionaries) exists next to index.html, merge extra 5-letter words
-    async function tryLoadExternal5LetterDictionary() {
-      try {
-        const res = await fetch("./words-5.json", { cache: "no-store" });
-        if (!res.ok) return;
-        const words = await res.json();
-        if (!Array.isArray(words)) return;
-        const clean = words
-          .map((w) => String(w || "").trim().toUpperCase())
-          .filter((w) => /^[A-Z]{5}$/.test(w));
-        if (clean.length > 0) {
-          WORD_POOLS[5] = Array.from(new Set([...WORD_POOLS[5], ...clean]));
-        }
-      } catch {
-        // Keep built-in 5-letter dictionary when offline or in single-file mode
-      }
-    }
-
-    // Web Audio API Sound Effects
-    let audioCtxInstance = null;
-    function getAudioCtx() {
-      if (!soundEnabled) return null;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!audioCtxInstance) audioCtxInstance = new AudioCtx();
-      if (audioCtxInstance.state === "suspended") audioCtxInstance.resume().catch(() => {});
-      return audioCtxInstance;
-    }
-
-    function playTone(freq, duration = 0.07, type = "sine", volume = 0.08, delay = 0) {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const startAt = ctx.currentTime + delay;
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, startAt);
-        gain.gain.setValueAtTime(0.001, startAt);
-        gain.gain.exponentialRampToValueAtTime(Math.max(0.002, volume), startAt + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startAt);
-        osc.stop(startAt + duration + 0.02);
-      } catch {}
-    }
-
-    function playKeySound(isBackspace = false) {
-      if (isBackspace) playTone(320, 0.055, "triangle", 0.06);
-      else playTone(640, 0.045, "sine", 0.05);
-    }
-
-    function playRevealSound(status, idx) {
-      const delay = idx * 0.065;
-      if (status === "correct") playTone(880, 0.11, "triangle", 0.1, delay);
-      else if (status === "present") playTone(587.33, 0.09, "sine", 0.08, delay);
-      else playTone(280, 0.06, "sine", 0.04, delay);
-    }
-
-    function playErrorSound() {
-      playTone(190, 0.11, "sawtooth", 0.06, 0);
-      playTone(145, 0.13, "sawtooth", 0.06, 0.09);
-    }
-
-    function playTimeoutSound() {
-      playTone(392, 0.12, "triangle", 0.08, 0);
-      playTone(293.66, 0.18, "triangle", 0.08, 0.12);
-    }
-
-    function playTickSound(urgent = false) {
-      playTone(urgent ? 940 : 680, 0.055, urgent ? "triangle" : "sine", urgent ? 0.07 : 0.035);
-    }
-
-    function playWinSound() {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-      notes.forEach((freq, idx) => {
-        playTone(freq, 0.24, "triangle", 0.14, idx * 0.085);
-      });
-    }
-
-    function launchConfetti() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-      const colors = ["#22c55e","#f59e0b","#3b82f6","#ec4899","#a855f7","#eab308"];
-      const pieces = Array.from({ length: 85 }, () => ({
-        x: Math.random() * confettiCanvas.width,
-        y: -20 - Math.random() * confettiCanvas.height * 0.35,
-        w: 6 + Math.random() * 6,
-        h: 10 + Math.random() * 8,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        vy: 2.6 + Math.random() * 3.8,
-        vx: -1.8 + Math.random() * 3.6,
-        rot: Math.random() * Math.PI * 2,
-        vRot: -0.14 + Math.random() * 0.28
-      }));
-      const start = performance.now();
-      function frame(now) {
-        const elapsed = now - start;
-        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        for (const p of pieces) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vRot;
-          confettiCtx.save();
-          confettiCtx.translate(p.x, p.y);
-          confettiCtx.rotate(p.rot);
-          confettiCtx.fillStyle = p.color;
-          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          confettiCtx.restore();
-        }
-        if (elapsed < 2500) requestAnimationFrame(frame);
-        else confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    function stopTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
-
-    function startGuessTimer() {
-      stopTimer();
-      if (gameOver || !timerEnabled) return;
-      const total = LEVEL_CONFIG[currentLength].secondsPerGuess;
-      timeLeft = total;
-      lastTickSec = Math.ceil(timeLeft);
-      updateTimerVisual(total);
-
-      timerInterval = setInterval(() => {
-        if (gameOver || !timerEnabled) {
-          stopTimer();
-          return;
-        }
-        timeLeft = Math.max(0, timeLeft - 0.2);
-        const ceilSec = Math.ceil(timeLeft);
-        if (ceilSec !== lastTickSec && ceilSec > 0 && ceilSec <= 10) {
-          playTickSound(ceilSec <= 5);
-        }
-        lastTickSec = ceilSec;
-        updateTimerVisual(total);
-        if (timeLeft <= 0) {
-          stopTimer();
-          handleTimeExpired();
-        }
-      }, 200);
-    }
-
-    function updateTimerVisual(total) {
-      const pct = Math.max(0, (timeLeft / total) * 100);
-      timerFill.style.width = `${pct}%`;
-      timerReadout.textContent = `${timeLeft.toFixed(1)}s`;
-      timerFill.classList.remove("warn", "danger");
-      timerReadout.classList.remove("danger");
-      if (timeLeft <= 5) {
-        timerFill.classList.add("danger");
-        timerReadout.classList.add("danger");
-      } else if (timeLeft <= 12) {
-        timerFill.classList.add("warn");
-      }
-    }
-
-    function handleTimeExpired() {
-      if (gameOver) return;
-      playTimeoutSound();
-      showToast("Time's up! Moving to next row.");
-      currentRow++;
-      currentGuess = "";
-      if (currentRow >= MAX_ROWS) finishRound(false, 0);
-      else {
-        updateRowHighlights();
-        renderActiveRow();
-        startGuessTimer();
-      }
-    }
-
-    async function fetchAndShowMeaning(word, payout) {
-      resultPanel.classList.remove("hidden");
-      meaningTitle.textContent = word;
-      payoutBadge.textContent = payout > 0 ? `+$${payout}` : "$0";
-      meaningText.textContent = "Loading meaning...";
-      if (!navigator.onLine) {
-        meaningText.textContent = "Meaning unavailable while offline.";
-        return;
-      }
-      try {
-        const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`);
-        if (!res.ok) throw new Error("Not found");
-        const data = await res.json();
-        const firstMeaning = Array.isArray(data) ? data[0]?.meanings?.[0] : null;
-        const pos = firstMeaning?.partOfSpeech ? `(${firstMeaning.partOfSpeech}) ` : "";
-        const def = firstMeaning?.definitions?.[0]?.definition;
-        meaningTitle.textContent = `${word} ${pos}`;
-        meaningText.textContent = def || "Definition not found.";
-      } catch {
-        meaningText.textContent = "Could not fetch definition right now.";
-      }
-    }
-
-    function finishRound(won, payout) {
-      gameOver = true;
-      stopTimer();
-      updateRowHighlights();
-      nativeInput.blur();
-
-      lastRoundSummary = `LINGO ${currentLength}L · ${won ? `${currentRow + 1}/${MAX_ROWS}` : `X/${MAX_ROWS}`} · ${won ? `+$${payout}` : "No Win"} · 🔥${stats.streak}`;
-
-      if (won) {
-        stats.streak += 1;
-        stats.best = Math.max(stats.best, stats.streak);
-        stats.winnings += payout;
-        saveStats();
-        playWinSound();
-        launchConfetti();
-        showToast(`Nice win! +$${payout}`);
-      } else {
-        stats.streak = 0;
-        saveStats();
-        showToast(`Word was: ${targetWord}`);
-      }
-
-      // Keep rounds mostly 5-letter; return to 5-letter automatically after a bonus word
-      if (bonusMode) {
-        bonusMode = false;
-        currentLength = 5;
-        renderHUD();
-      }
-
-      fetchAndShowMeaning(targetWord, payout);
-    }
-
-    function initGame(nextBonusLength = null) {
-      stopTimer();
-      if (nextBonusLength) currentLength = nextBonusLength;
-      else if (!bonusMode) currentLength = 5;
-
-      const pool = WORD_POOLS[currentLength] || WORD_POOLS[5];
-      targetWord = pool[Math.floor(Math.random() * pool.length)];
-      currentRow = 0;
-      currentGuess = "";
-      gameOver = false;
-      knownLetters = Array(currentLength).fill("");
-      knownLetters[0] = targetWord[0];
-
-      const cfg = LEVEL_CONFIG[currentLength];
-      boardEl.style.setProperty("--tile-size", `${cfg.tileSize}px`);
-      boardEl.style.setProperty("--tile-font", `${cfg.fontSize}rem`);
-
-      hideResult();
-      renderHUD();
-      buildBoard();
-      buildKeyboard();
-      updateRowHighlights();
-      renderActiveRow();
-      startGuessTimer();
-    }
-
-    function updateRowHighlights() {
-      for (let r = 0; r < MAX_ROWS; r++) {
-        const rowEl = document.getElementById(`row-${r}`);
-        if (!rowEl) continue;
-        rowEl.classList.remove("active-row", "final-tension");
-        if (!gameOver && r === currentRow) {
-          rowEl.classList.add(r === MAX_ROWS - 1 ? "final-tension" : "active-row");
-        }
-      }
-    }
-
-    function shakeActiveRow() {
-      const rowEl = document.getElementById(`row-${currentRow}`);
-      if (!rowEl) return;
-      rowEl.classList.remove("shake");
-      void rowEl.offsetWidth;
-      rowEl.classList.add("shake");
-    }
-
-    function buildBoard() {
-      boardEl.innerHTML = "";
-      for (let r = 0; r < MAX_ROWS; r++) {
-        const row = document.createElement("div");
-        row.className = "row";
-        row.id = `row-${r}`;
-        for (let c = 0; c < currentLength; c++) {
-          const tile = document.createElement("div");
-          tile.className = "tile";
-          tile.id = `tile-${r}-${c}`;
-          row.appendChild(tile);
-        }
-        boardEl.appendChild(row);
-      }
-    }
-
-    function buildKeyboard() {
-      keyboardEl.innerHTML = "";
-      KEY_ROWS.forEach((keys) => {
-        const row = document.createElement("div");
-        row.className = "kb-row";
-        keys.forEach((k) => {
-          const btn = document.createElement("button");
-          btn.className = "key" + (k.length > 1 ? " wide" : "");
-          btn.textContent = k;
-          btn.dataset.key = k;
-          btn.addEventListener("click", () => handleKey(k));
-          row.appendChild(btn);
-        });
-        keyboardEl.appendChild(row);
-      });
-    }
-
-    function renderActiveRow() {
-      if (gameOver || currentRow >= MAX_ROWS) return;
-      for (let c = 0; c < currentLength; c++) {
-        const tile = document.getElementById(`tile-${currentRow}-${c}`);
-        if (currentGuess[c]) {
-          tile.textContent = currentGuess[c];
-          tile.className = "tile filled pop";
-          setTimeout(() => tile.classList.remove("pop"), 120);
-        } else if (knownLetters[c]) {
-          tile.textContent = knownLetters[c];
-          tile.className = "tile hint";
-        } else {
-          tile.textContent = "";
-          tile.className = "tile";
-        }
-      }
-    }
-
-    function handleKey(key) {
-      if (gameOver) return;
-      if (navigator.vibrate) navigator.vibrate(8);
-
-      if (key === "⌫" || key === "BACKSPACE") {
-        playKeySound(true);
-        currentGuess = currentGuess.slice(0, -1);
-        renderActiveRow();
-        return;
-      }
-      if (key === "ENTER") {
-        submitGuess();
-        return;
-      }
-      if (/^[A-Z]$/.test(key) && currentGuess.length < currentLength) {
-        playKeySound(false);
-        currentGuess += key;
-        renderActiveRow();
-      }
-    }
-
-    function submitGuess() {
-      if (currentGuess.length < currentLength) {
-        playErrorSound();
-        shakeActiveRow();
-        showToast(`Please enter ${currentLength} letters`);
-        return;
-      }
-
-      const statuses = evaluateGuess(currentGuess, targetWord);
-      for (let c = 0; c < currentLength; c++) {
-        const tile = document.getElementById(`tile-${currentRow}-${c}`);
-        tile.textContent = currentGuess[c];
-        tile.className = `tile ${statuses[c]}`;
-        if (statuses[c] === "correct") knownLetters[c] = currentGuess[c];
-        updateKeyColor(currentGuess[c], statuses[c]);
-        playRevealSound(statuses[c], c);
-      }
-
-      if (currentGuess === targetWord) {
-        const cfg = LEVEL_CONFIG[currentLength];
-        const remainingRows = Math.max(0, MAX_ROWS - 1 - currentRow);
-        const speedBonus = timerEnabled ? Math.round(timeLeft * 3) : 0;
-        const payout = cfg.basePrize + remainingRows * cfg.bonusPerRow + speedBonus;
-        finishRound(true, payout);
-        return;
-      }
-
-      currentRow++;
-      currentGuess = "";
-      if (currentRow >= MAX_ROWS) finishRound(false, 0);
-      else {
-        updateRowHighlights();
-        renderActiveRow();
-        startGuessTimer();
-      }
-    }
-
-    function evaluateGuess(guess, target) {
-      const result = Array(currentLength).fill("absent");
-      const counts = {};
-      for (let i = 0; i < currentLength; i++) {
-        if (guess[i] === target[i]) result[i] = "correct";
-        else counts[target[i]] = (counts[target[i]] || 0) + 1;
-      }
-      for (let i = 0; i < currentLength; i++) {
-        if (result[i] !== "correct" && counts[guess[i]] > 0) {
-          result[i] = "present";
-          counts[guess[i]]--;
-        }
-      }
-      return result;
-    }
-
-    function updateKeyColor(letter, status) {
-      const btn = document.querySelector(`.key[data-key="${letter}"]`);
-      if (!btn) return;
-      const rank = { correct: 3, present: 2, absent: 1 };
-      const current = btn.dataset.status ? rank[btn.dataset.status] : 0;
-      if (rank[status] > current) {
-        btn.dataset.status = status;
-        btn.classList.remove("correct", "present", "absent");
-        btn.classList.add(status);
-      }
-    }
-
-    function openAndroidKeyboard() {
-      if (gameOver) return;
-      nativeInput.value = "";
-      nativeInput.focus({ preventScroll: true });
-      nativeInput.click();
-    }
-
-    nativeInput.addEventListener("input", () => {
-      if (gameOver) return;
-      const val = nativeInput.value.toUpperCase().replace(/[^A-Z]/g, "");
-      if (val.length > 0) {
-        for (const ch of val) {
-          if (currentGuess.length < currentLength) {
-            playKeySound(false);
-            currentGuess += ch;
-          }
-        }
-        renderActiveRow();
-      }
-      nativeInput.value = "";
-    });
-
-    nativeInput.addEventListener("keydown", (e) => {
-      if (e.key === "Backspace") {
-        e.preventDefault();
-        handleKey("BACKSPACE");
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        handleKey("ENTER");
-      }
-    });
-
-    boardEl.addEventListener("click", openAndroidKeyboard);
-    sysKbBtn.addEventListener("click", openAndroidKeyboard);
-
-    toggleKbBtn.addEventListener("click", () => {
-      onScreenKbVisible = !onScreenKbVisible;
-      renderHUD();
-    });
-
-    timerToggleBtn.addEventListener("click", () => {
-      timerEnabled = !timerEnabled;
-      renderHUD();
-      if (!gameOver) {
-        if (timerEnabled) startGuessTimer();
-        else stopTimer();
-      }
-      showToast(timerEnabled ? "Timer enabled" : "Timer off (relaxed mode)");
-    });
-
-    bonusBtn.addEventListener("click", () => {
-      if (!bonusMode) {
-        bonusMode = true;
-        initGame(6);
-        showToast("Bonus Round: 6 Letters");
-      } else if (currentLength === 6) {
-        initGame(7);
-        showToast("Bonus Round: 7 Letters");
-      } else {
-        bonusMode = false;
-        initGame(5);
-        showToast("Back to 5 Letters");
-      }
-    });
-
-    soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
-      if (soundEnabled) playTone(660, 0.08, "triangle", 0.08);
-    });
-
-    shareBtn.addEventListener("click", async () => {
-      if (!lastRoundSummary) return;
-      try {
-        await navigator.clipboard.writeText(lastRoundSummary);
-        showToast("Result copied!");
-      } catch {
-        showToast(lastRoundSummary);
-      }
-    });
-
-    playAgainBtn.addEventListener("click", () => initGame(5));
-    newGameBtn.addEventListener("click", () => initGame(5));
-
-    document.addEventListener("keydown", (e) => {
-      if (document.activeElement === nativeInput) return;
-      handleKey(e.key.toUpperCase());
-    });
-
-    (async () => {
-      await tryLoadExternal5LetterDictionary();
-      initGame(5);
-    })();
-  </script>
-</body>
-</html>
+  <input id="native-input" type="text" inputmode="text" autocapitalize="
