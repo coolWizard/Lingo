@@ -23,64 +23,89 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 8px;
-      padding: 10px 8px 20px;
+      gap: 7px;
+      padding: 8px 8px 18px;
+      transition: background 0.3s ease;
     }
+
+    /* Themes */
+    body.theme-holiday {
+      background: radial-gradient(circle at top, #1b5e3a 0%, #0d3320 58%, #071b11 100%);
+    }
+    body.theme-holiday header { border-bottom-color: #eab308; }
+    body.theme-holiday .tile.correct { background: #15803d; border-color: #fde047; color: #ffffff; }
+    body.theme-holiday .tile.present { background: #dc2626; border-color: #fef08a; color: #ffffff; }
+
+    body.theme-nature {
+      background: radial-gradient(circle at top, #2d5a3c 0%, #173322 58%, #0c1d13 100%);
+    }
+    body.theme-nature header { border-bottom-color: #86efac; }
+    body.theme-nature .tile.correct { background: #2e7d32; border-color: #a7f3d0; color: #ffffff; }
+    body.theme-nature .tile.present { background: #d97706; border-color: #fde68a; color: #ffffff; }
+
+    body.theme-cats {
+      background: radial-gradient(circle at top, #4a2c6d 0%, #26153b 58%, #130921 100%);
+    }
+    body.theme-cats header { border-bottom-color: #f472b6; }
+    body.theme-cats .tile.correct { background: #16a34a; border-color: #f9a8d4; color: #ffffff; }
+    body.theme-cats .tile.present { background: #f59e0b; border-color: #fef08a; color: #1b0e2b; }
 
     header {
       width: 100%;
-      max-width: 460px;
+      max-width: 468px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 2px solid #2a52a8;
-      padding-bottom: 8px;
-      gap: 6px;
+      padding-bottom: 7px;
+      gap: 4px;
     }
 
-    /* Classic TV Lingo Logo Badge */
     .tv-logo {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
     }
 
     .tv-wordmark {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .tv-wordmark-top {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      letter-spacing: 0.14rem;
+      letter-spacing: 0.12rem;
       line-height: 1;
       color: #ffffff;
       text-shadow: 0 2px 0 #091538, 0 0 12px rgba(250, 204, 21, 0.35);
     }
 
     .level-tag {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: #fde047;
       font-weight: 800;
-      letter-spacing: 0.04rem;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
     }
 
     .stat-pill {
-      background: #0d2254;
-      border: 1px solid #3562c2;
-      border-radius: 8px;
-      padding: 5px 7px;
-      font-size: 0.76rem;
+      background: rgba(13, 34, 84, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 7px;
+      padding: 4px 6px;
+      font-size: 0.72rem;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -89,14 +114,15 @@
     .money-pill  { color: #4ade80; }
 
     .btn {
-      background: #143375;
+      background: rgba(20, 51, 117, 0.9);
       color: #ffffff;
-      border: 1px solid #3d6dd1;
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.76rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.97); }
@@ -113,9 +139,37 @@
       color: #fef9c3;
     }
 
+    /* TV Show Stage Reaction Strip */
+    .stage-banner {
+      width: 100%;
+      max-width: 468px;
+      background: rgba(9, 23, 59, 0.82);
+      border: 1px solid rgba(253, 224, 71, 0.38);
+      border-radius: 9px;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .stage-badge {
+      background: #eab308;
+      color: #091538;
+      border-radius: 999px;
+      padding: 2px 7px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
     .timer-bar-wrap {
       width: 100%;
-      max-width: 460px;
+      max-width: 468px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -125,9 +179,9 @@
 
     .timer-track {
       flex: 1;
-      height: 9px;
-      background: #09173b;
-      border: 1px solid #345ec0;
+      height: 8px;
+      background: rgba(9, 23, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -143,11 +197,11 @@
     .timer-fill.danger { background: #ef4444; }
 
     .timer-readout {
-      min-width: 42px;
+      min-width: 40px;
       text-align: right;
       font-variant-numeric: tabular-nums;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #fef08a;
     }
 
@@ -159,7 +213,7 @@
       background: #fef08a;
       color: #091538;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       padding: 9px 16px;
       border-radius: 9px;
       border: 2px solid #eab308;
@@ -179,9 +233,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
-      max-width: 460px;
+      max-width: 468px;
     }
 
     .board {
@@ -208,7 +262,7 @@
     .row.final-tension {
       outline: 2px solid #fb923c;
       outline-offset: 2px;
-      background: rgba(251, 146, 60, 0.12);
+      background: rgba(251, 146, 60, 0.14);
     }
 
     @keyframes winBounce {
@@ -233,8 +287,8 @@
     .tile {
       width: var(--tile-size, 52px);
       height: var(--tile-size, 52px);
-      border: 2px solid #3c6be0;
-      background: #0b1e4d;
+      border: 2px solid rgba(255, 255, 255, 0.34);
+      background: rgba(11, 30, 77, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -247,40 +301,40 @@
     }
 
     .tile.pop { transform: scale(1.06); }
-    .tile.filled { border-color: #fde047; background: #122c6b; }
-    .tile.hint { color: #93c5fd; }
-    .tile.correct { background: #16a34a; border-color: #86efac; color: #ffffff; }
-    .tile.present { background: #eab308; border-color: #fef08a; color: #091538; }
-    .tile.absent  { background: #17254d; border-color: #243970; color: #94a3b8; }
+    .tile.filled { border-color: #fde047; background: rgba(18, 44, 107, 0.92); }
+    .tile.hint { color: #fde047; border-style: dashed; border-color: #fde047; }
+    .tile.correct { background: #16a34a; border-color: #86efac; color: #ffffff; border-style: solid; }
+    .tile.present { background: #eab308; border-color: #fef08a; color: #091538; border-style: solid; }
+    .tile.absent  { background: rgba(15, 23, 42, 0.72); border-color: rgba(255, 255, 255, 0.14); color: #94a3b8; border-style: solid; }
 
     /* Big Accessible Action Bar */
     .access-bar {
       width: 100%;
-      max-width: 460px;
+      max-width: 468px;
       display: grid;
-      grid-template-columns: 1fr 1fr 0.65fr 1.15fr;
+      grid-template-columns: 1fr 1fr 0.85fr 0.6fr 1.1fr;
       gap: 5px;
     }
 
     .big-action-btn {
-      padding: 10px 6px;
+      padding: 9px 5px;
       border-radius: 10px;
-      border: 2px solid #4b7be5;
-      background: #102a69;
+      border: 2px solid rgba(255, 255, 255, 0.32);
+      background: rgba(16, 42, 105, 0.88);
       color: #ffffff;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .big-action-btn:active { transform: scale(0.97); }
 
     .big-action-btn.speak-btn {
-      background: #1d3f8f;
+      background: rgba(29, 63, 143, 0.92);
       border-color: #fde047;
       color: #fef08a;
     }
@@ -291,20 +345,52 @@
       color: #ffffff;
     }
 
+    .big-action-btn.hint-btn {
+      background: rgba(180, 83, 9, 0.88);
+      border-color: #fde047;
+      color: #fef9c3;
+    }
+
     .big-action-btn.submit-btn {
       background: #15803d;
       border-color: #86efac;
       color: #ffffff;
     }
 
+    /* Dancing Cats Celebration Stage */
+    .cat-dance-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid #fde047;
+      font-size: 1.65rem;
+    }
+    .cat-dance-stage.hidden { display: none; }
+
+    @keyframes catBoogie {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+      25% { transform: translateY(-9px) rotate(7deg) scale(1.08); }
+      50% { transform: translateY(0) rotate(-5deg) scale(1); }
+      75% { transform: translateY(-7px) rotate(6deg) scale(1.06); }
+    }
+
+    .dancer { display: inline-block; animation: catBoogie 0.65s ease-in-out infinite; }
+    .cat-center { animation-delay: 0.12s; font-size: 1.95rem; }
+    .cat-right { animation-delay: 0.24s; }
+
     .result-panel {
       width: 100%;
-      background: #0d2357;
+      background: rgba(13, 35, 87, 0.94);
       border: 2px solid #eab308;
       border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.88rem;
-      line-height: 1.44;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.42;
       color: #f8fafc;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
@@ -319,23 +405,23 @@
       margin-bottom: 4px;
     }
 
-    .payout-badge { font-weight: 900; color: #4ade80; font-size: 0.96rem; }
-    .meaning-title { font-weight: 900; color: #fde047; font-size: 0.98rem; }
+    .payout-badge { font-weight: 900; color: #4ade80; font-size: 0.94rem; }
+    .meaning-title { font-weight: 900; color: #fde047; font-size: 0.96rem; }
 
     .result-actions {
       display: flex;
       gap: 8px;
-      margin-top: 9px;
+      margin-top: 8px;
     }
 
     .sub-helper {
       width: 100%;
-      max-width: 460px;
+      max-width: 468px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
-      color: #bfdbfe;
+      font-size: 0.74rem;
+      color: #e2e8f0;
       padding: 0 2px;
     }
 
@@ -343,7 +429,7 @@
       background: none;
       border: none;
       color: #fde047;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       cursor: pointer;
       text-decoration: underline;
@@ -368,21 +454,21 @@
     .key {
       flex: 1;
       min-width: 0;
-      height: 38px;
-      background: #274c9e;
+      height: 37px;
+      background: rgba(39, 76, 158, 0.92);
       color: #ffffff;
-      border: 1px solid #4875d6;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 6px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .key:active { transform: scale(0.95); filter: brightness(1.15); }
-    .key.wide { flex: 1.45; font-size: 0.72rem; }
+    .key.wide { flex: 1.45; font-size: 0.7rem; }
     .key.correct { background: #16a34a; border-color: #86efac; }
     .key.present { background: #eab308; border-color: #fef08a; color: #091538; }
-    .key.absent  { background: #112047; border-color: #1f356e; color: #93c5fd; }
+    .key.absent  { background: rgba(15, 23, 42, 0.75); border-color: rgba(255, 255, 255, 0.12); color: #94a3b8; }
 
     /* How to Play Modal */
     .modal-backdrop {
@@ -482,7 +568,7 @@
 <body>
   <header>
     <div class="tv-logo">
-      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
         <rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#091942" stroke="#facc15" stroke-width="2.5"/>
         <rect x="5" y="6" width="12" height="11" rx="2.5" fill="#16a34a" stroke="#86efac" stroke-width="1"/>
         <rect x="19" y="6" width="12" height="11" rx="2.5" fill="#eab308" stroke="#fef08a" stroke-width="1"/>
@@ -495,13 +581,14 @@
       </svg>
       <div class="tv-wordmark">
         <span class="tv-wordmark-top">LINGO</span>
-        <span id="level-tag" class="level-tag">5 Letters · Classic</span>
+        <span id="level-tag" class="level-tag">5L · Classic</span>
       </div>
     </div>
 
     <div class="header-right">
       <div id="money-pill" class="stat-pill money-pill">💰 $0</div>
       <div id="streak-pill" class="stat-pill streak-pill">🔥 0</div>
+      <button id="theme-btn" class="btn" title="Switch Theme">🎨 TV</button>
       <button id="help-btn" class="btn" title="How to Play">?</button>
       <button id="timer-toggle-btn" class="btn active-mode" title="Toggle Timer">⏱ On</button>
       <button id="bonus-btn" class="btn" title="Optional 6/7-letter bonus word">Bonus</button>
@@ -509,6 +596,11 @@
       <button id="new-game-btn" class="btn">Next</button>
     </div>
   </header>
+
+  <div class="stage-banner" aria-live="polite">
+    <span id="stage-reaction">Welcome to LINGO! First letter is ready—make your guess.</span>
+    <span id="stage-badge" class="stage-badge">LIVE</span>
+  </div>
 
   <div id="timer-bar-wrap" class="timer-bar-wrap">
     <div class="timer-track">
@@ -523,10 +615,17 @@
     <div id="board" class="board" title="Tap board to open Android keyboard"></div>
 
     <div class="access-bar">
-      <button id="sys-kb-btn" class="big-action-btn">⌨️ Keyboard</button>
+      <button id="sys-kb-btn" class="big-action-btn">⌨️ KB</button>
       <button id="speak-btn" class="big-action-btn speak-btn">🎤 Speak</button>
+      <button id="hint-btn" class="big-action-btn hint-btn" title="Reveal one letter">💡 Hint</button>
       <button id="back-btn" class="big-action-btn" title="Delete last letter">⌫</button>
       <button id="submit-guess-btn" class="big-action-btn submit-btn">✓ Check</button>
+    </div>
+
+    <div id="cat-dance-stage" class="cat-dance-stage hidden" aria-hidden="true">
+      <span class="dancer cat-left">🐱♪</span>
+      <span class="dancer cat-center">😻🎉</span>
+      <span class="dancer cat-right">🐈♫</span>
     </div>
 
     <div id="result-panel" class="result-panel hidden">
@@ -543,7 +642,7 @@
   </main>
 
   <div class="sub-helper">
-    <span>Tap board or ⌨️ Keyboard · Say guess with 🎤 Speak</span>
+    <span>Tap board or ⌨️ KB · Say guess with 🎤 Speak</span>
     <button id="toggle-kb-btn" class="link-btn">Hide Keys</button>
   </div>
 
@@ -567,13 +666,13 @@
       </div>
       <div class="sample-row">
         <span class="mini-tile grey">Z</span>
-        <span><strong>Dark Blue:</strong> Letter is not in the word.</span>
+        <span><strong>Dark:</strong> Letter is not in the word.</span>
       </div>
 
       <ul class="modal-notes">
         <li>You have <strong>5 tries</strong> to solve the word, starting with the <strong>first letter</strong> shown.</li>
-        <li>Tap <strong>⌨️ Keyboard</strong> or the tiles to use your Android keyboard, or tap <strong>🎤 Speak</strong> to say your guess aloud.</li>
-        <li>Toggle <strong>⏱ On/Off</strong> anytime for relaxed play, or tap <strong>Bonus</strong> for 6- or 7-letter cash rounds.</li>
+        <li>Tap <strong>💡 Hint</strong> for an extra letter clue, <strong>🎤 Speak</strong> to say your guess, or <strong>⌨️ KB</strong> for your Android keyboard.</li>
+        <li>Switch themes anytime with <strong>🎨 TV</strong> (TV, Holiday, Nature, Cats), toggle <strong>⏱ On/Off</strong>, or tap <strong>Bonus</strong> for 6/7-letter rounds.</li>
       </ul>
 
       <button id="got-it-btn" class="btn active-mode" style="padding:9px 12px;font-size:0.9rem;">Got It — Let's Play!</button>
@@ -796,12 +895,18 @@
     ]);
 
     const MAX_ROWS = 5;
-    const STATS_KEY = "lingo_tv_show_stats_v1";
+    const STATS_KEY = "lingo_tv_show_stats_v2";
+    const THEMES = [
+      { id: "tv", label: "TV", badge: "STUDIO" },
+      { id: "holiday", label: "Holiday", badge: "FESTIVE" },
+      { id: "nature", label: "Nature", badge: "BOTANICAL" },
+      { id: "cats", label: "Cats", badge: "PURR-STAGE" }
+    ];
 
     const LEVEL_CONFIG = {
-      5: { label: "5 Letters · Classic", secondsPerGuess: 45, basePrize: 100, bonusPerRow: 25, tileSize: 52, fontSize: 1.6 },
-      6: { label: "6 Letters · Bonus", secondsPerGuess: 55, basePrize: 250, bonusPerRow: 50, tileSize: 44, fontSize: 1.36 },
-      7: { label: "7 Letters · Bonus", secondsPerGuess: 65, basePrize: 450, bonusPerRow: 80, tileSize: 39, fontSize: 1.2 }
+      5: { label: "5L · Classic", secondsPerGuess: 45, basePrize: 100, bonusPerRow: 25, hintCost: 25, tileSize: 52, fontSize: 1.6 },
+      6: { label: "6L · Bonus", secondsPerGuess: 55, basePrize: 250, bonusPerRow: 50, hintCost: 50, tileSize: 44, fontSize: 1.36 },
+      7: { label: "7L · Bonus", secondsPerGuess: 65, basePrize: 450, bonusPerRow: 80, hintCost: 75, tileSize: 39, fontSize: 1.2 }
     };
 
     let stats = loadStats();
@@ -809,6 +914,7 @@
     let timerEnabled = true;
     let onScreenKbVisible = true;
     let bonusMode = false;
+    let themeIdx = 0;
     let currentLength = 5;
     let targetWord = "";
     let currentRow = 0;
@@ -826,11 +932,16 @@
     const nativeInput = document.getElementById("native-input");
     const sysKbBtn = document.getElementById("sys-kb-btn");
     const speakBtn = document.getElementById("speak-btn");
+    const hintBtn = document.getElementById("hint-btn");
     const backBtn = document.getElementById("back-btn");
     const submitGuessBtn = document.getElementById("submit-guess-btn");
     const toggleKbBtn = document.getElementById("toggle-kb-btn");
     const timerToggleBtn = document.getElementById("timer-toggle-btn");
     const timerBarWrap = document.getElementById("timer-bar-wrap");
+    const themeBtn = document.getElementById("theme-btn");
+    const stageReactionEl = document.getElementById("stage-reaction");
+    const stageBadgeEl = document.getElementById("stage-badge");
+    const catDanceStage = document.getElementById("cat-dance-stage");
     const helpBtn = document.getElementById("help-btn");
     const helpModal = document.getElementById("help-modal");
     const closeHelpBtn = document.getElementById("close-help-btn");
@@ -879,6 +990,18 @@
       renderHUD();
     }
 
+    function applyTheme() {
+      const t = THEMES[themeIdx];
+      document.body.classList.remove("theme-holiday", "theme-nature", "theme-cats");
+      if (t.id !== "tv") document.body.classList.add(`theme-${t.id}`);
+      themeBtn.textContent = `🎨 ${t.label}`;
+      stageBadgeEl.textContent = t.badge;
+    }
+
+    function setStageReaction(text) {
+      stageReactionEl.textContent = text;
+    }
+
     function renderHUD() {
       streakPill.textContent = `🔥 ${stats.streak}`;
       moneyPill.textContent = `💰 $${stats.winnings.toLocaleString()}`;
@@ -891,6 +1014,7 @@
       timerBarWrap.classList.toggle("hidden", !timerEnabled);
       keyboardEl.classList.toggle("hidden", !onScreenKbVisible);
       toggleKbBtn.textContent = onScreenKbVisible ? "Hide Keys" : "Show Keys";
+      applyTheme();
     }
 
     function showToast(msg) {
@@ -902,6 +1026,7 @@
 
     function hideResult() {
       resultPanel.classList.add("hidden");
+      catDanceStage.classList.add("hidden");
       meaningTitle.textContent = "";
       payoutBadge.textContent = "";
       meaningText.textContent = "";
@@ -944,7 +1069,7 @@
       return VALID_WORDS.has(guess);
     }
 
-    // Web Audio API Sound Effects
+    // Web Audio API Sound Effects + Cat Voice Effects
     let audioCtxInstance = null;
     function getAudioCtx() {
       if (!soundEnabled) return null;
@@ -972,6 +1097,25 @@
         osc.start(startAt);
         osc.stop(startAt + duration + 0.02);
       } catch {}
+    }
+
+    function playCatVoiceEffect(kind = "win") {
+      if (!soundEnabled) return;
+      playTone(620, 0.14, "triangle", 0.09, 0);
+      playTone(860, 0.18, "sine", 0.09, 0.1);
+      playTone(510, 0.22, "triangle", 0.07, 0.24);
+
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const phrase = kind === "win" ? "Meow-velous LINGO!" : "Purr-fect!";
+          const utter = new SpeechSynthesisUtterance(phrase);
+          utter.pitch = 1.45;
+          utter.rate = 1.08;
+          utter.volume = 0.85;
+          window.speechSynthesis.speak(utter);
+        } catch {}
+      }
     }
 
     function playKeySound(isBackspace = false) {
@@ -1043,6 +1187,14 @@
       requestAnimationFrame(frame);
     }
 
+    function triggerDancingCatsWin() {
+      catDanceStage.classList.remove("hidden");
+      playCatVoiceEffect("win");
+      setTimeout(() => {
+        catDanceStage.classList.add("hidden");
+      }, 4200);
+    }
+
     function stopTimer() {
       clearInterval(timerInterval);
       timerInterval = null;
@@ -1067,6 +1219,7 @@
         const ceilSec = Math.ceil(timeLeft);
         if (ceilSec !== lastTickSec && ceilSec > 0 && ceilSec <= 10) {
           playTickSound(ceilSec <= 5);
+          if (ceilSec === 5) setStageReaction("Five seconds left on the clock!");
         }
         lastTickSec = ceilSec;
         updateTimerVisual(total);
@@ -1094,6 +1247,7 @@
     function handleTimeExpired() {
       if (gameOver) return;
       playTimeoutSound();
+      setStageReaction("Buzzer! Time's up on that guess—on to the next row!");
       showToast("Time's up! Moving to next row.");
       currentRow++;
       currentGuess = "";
@@ -1103,6 +1257,28 @@
         renderActiveRow();
         startGuessTimer(false);
       }
+    }
+
+    function useHint() {
+      if (gameOver) return;
+      const cost = LEVEL_CONFIG[currentLength].hintCost;
+      const unrevealedIndices = [];
+      for (let i = 0; i < currentLength; i++) {
+        if (!knownLetters[i]) unrevealedIndices.push(i);
+      }
+      if (unrevealedIndices.length === 0) {
+        showToast("All letter spots already revealed!");
+        return;
+      }
+      const chosenIdx = unrevealedIndices[Math.floor(Math.random() * unrevealedIndices.length)];
+      knownLetters[chosenIdx] = targetWord[chosenIdx];
+      stats.winnings = Math.max(0, stats.winnings - cost);
+      saveStats();
+      playTone(784, 0.12, "triangle", 0.09, 0);
+      playTone(1046.5, 0.16, "sine", 0.09, 0.09);
+      renderActiveRow();
+      setStageReaction(`Hint revealed: ${targetWord[chosenIdx]} in spot #${chosenIdx + 1}! (-$${cost})`);
+      showToast(`Hint: ${targetWord[chosenIdx]} at #${chosenIdx + 1}`);
     }
 
     async function fetchAndShowMeaning(word, payout) {
@@ -1142,13 +1318,16 @@
         stats.winnings += payout;
         saveStats();
         lastRoundSummary = `LINGO ${currentLength}L · ${currentRow + 1}/${MAX_ROWS} · +$${payout} · 🔥${stats.streak}`;
+        setStageReaction(`LINGO! You cracked ${targetWord} and won $${payout}!`);
         playTVWinFanfare();
         launchConfetti();
+        triggerDancingCatsWin();
         showToast(`LINGO! You won $${payout}!`);
       } else {
         stats.streak = 0;
         saveStats();
         lastRoundSummary = `LINGO ${currentLength}L · X/${MAX_ROWS} · No Win · 🔥${stats.streak}`;
+        setStageReaction(`Out of guesses! The word was ${targetWord}.`);
         showToast(`Word was: ${targetWord}`);
       }
 
@@ -1184,6 +1363,7 @@
       buildKeyboard();
       updateRowHighlights();
       renderActiveRow();
+      setStageReaction(`New ${currentLength}-letter word! Starts with ${targetWord[0]}.`);
       startGuessTimer(false);
 
       if (autoOpenKeyboard) {
@@ -1197,7 +1377,9 @@
         if (!rowEl) continue;
         rowEl.classList.remove("active-row", "final-tension");
         if (!gameOver && r === currentRow) {
-          rowEl.classList.add(r === MAX_ROWS - 1 ? "final-tension" : "active-row");
+          const isFinal = r === MAX_ROWS - 1;
+          rowEl.classList.add(isFinal ? "final-tension" : "active-row");
+          if (isFinal) setStageReaction("Final row! Make this guess count!");
         }
       }
     }
@@ -1286,6 +1468,7 @@
       if (currentGuess.length < currentLength) {
         playErrorSound();
         shakeActiveRow();
+        setStageReaction(`Need ${currentLength} letters before checking!`);
         showToast(`Please enter ${currentLength} letters`);
         return;
       }
@@ -1293,16 +1476,25 @@
       if (!isValidGuessWord(currentGuess)) {
         playErrorSound();
         shakeActiveRow();
+        setStageReaction(`"${currentGuess}" isn't in the word list—try another!`);
         showToast("Not in word dictionary");
         return;
       }
 
       const statuses = evaluateGuess(currentGuess, targetWord);
+      let greenCount = 0;
+      let yellowCount = 0;
+
       for (let c = 0; c < currentLength; c++) {
         const tile = document.getElementById(`tile-${currentRow}-${c}`);
         tile.textContent = currentGuess[c];
         tile.className = `tile ${statuses[c]}`;
-        if (statuses[c] === "correct") knownLetters[c] = currentGuess[c];
+        if (statuses[c] === "correct") {
+          knownLetters[c] = currentGuess[c];
+          greenCount++;
+        } else if (statuses[c] === "present") {
+          yellowCount++;
+        }
         updateKeyColor(currentGuess[c], statuses[c]);
         playRevealSound(statuses[c], c);
       }
@@ -1314,6 +1506,14 @@
         const payout = cfg.basePrize + remainingRows * cfg.bonusPerRow + speedBonus;
         finishRound(true, payout);
         return;
+      }
+
+      if (greenCount >= 2) {
+        setStageReaction(`Ooh, ${greenCount} green tiles locked in! Getting warm!`);
+      } else if (yellowCount >= 2) {
+        setStageReaction(`Nice! ${yellowCount} letters found—just move them into place!`);
+      } else {
+        setStageReaction(`Let's see what the next guess brings!`);
       }
 
       currentRow++;
@@ -1387,7 +1587,8 @@
         rec.maxAlternatives = 3;
 
         speakBtn.classList.add("listening");
-        speakBtn.textContent = "🎙 Listening...";
+        speakBtn.textContent = "🎙 Listen";
+        setStageReaction("Listening for your guess...");
         showToast("Say your word now...");
 
         rec.onresult = (event) => {
@@ -1407,6 +1608,7 @@
             currentGuess = cleaned.slice(0, currentLength);
             renderActiveRow();
             playKeySound(false);
+            setStageReaction(`Heard "${currentGuess}"!`);
             showToast(`Heard: ${currentGuess}`);
             if (shouldSubmitNow && currentGuess.length === currentLength) {
               setTimeout(() => submitGuess(), 250);
@@ -1447,6 +1649,17 @@
     helpModal.addEventListener("click", (e) => {
       if (e.target === helpModal) closeHelp();
     });
+
+    themeBtn.addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % THEMES.length;
+      applyTheme();
+      const t = THEMES[themeIdx];
+      if (t.id === "cats") playCatVoiceEffect("hint");
+      setStageReaction(`Theme switched to ${t.label}!`);
+      showToast(`Theme: ${t.label}`);
+    });
+
+    hintBtn.addEventListener("click", useHint);
 
     nativeInput.addEventListener("input", () => {
       if (gameOver) return;
